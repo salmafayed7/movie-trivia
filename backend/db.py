@@ -10,6 +10,8 @@ from psycopg2.pool import ThreadedConnectionPool
 _pool = None
 _lock = threading.Lock()
 
+UniqueViolation = psycopg2.errors.UniqueViolation
+
 
 def _get_pool():
     global _pool
@@ -30,17 +32,17 @@ def _get_pool():
 
 
 @contextmanager
-def get_conn():
-    """Yield a connection inside one transaction.
+def transaction():
+    """Yield a cursor inside one transaction.
 
-    Commits when the block finishes normally, rolls back on any exception
-    (including ApiError raised to signal 400/403/409), then returns the
-    connection to the pool.
+    Commits when the block finishes normally and rolls back on any exception
+    (including ApiError). A broken connection is thrown away, not reused.
     """
     pool = _get_pool()
     conn = pool.getconn()
     try:
-        yield conn
+        with conn.cursor() as cur:
+            yield cur
         conn.commit()
     except Exception:
         try:
@@ -49,15 +51,11 @@ def get_conn():
             pass
         raise
     finally:
-        pool.putconn(conn)
+        pool.putconn(conn, close=bool(conn.closed))
 
 
 def check_db():
     """Run SELECT 1; used by /api/health/db."""
-    with get_conn() as conn:
-        with conn.cursor() as cur:
-            cur.execute("SELECT 1")
-            cur.fetchone()
-
-
-UniqueViolation = psycopg2.errors.UniqueViolation
+    with transaction() as cur:
+        cur.execute("SELECT 1")
+        cur.fetchone()

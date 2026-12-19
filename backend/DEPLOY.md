@@ -1,68 +1,65 @@
 # Deploying the backend (for Infrastructure)
 
-The backend is the `backend/` folder of this repo. It matches section 4.4 of `team-docs/03-infrastructure.md`.
+## Changed since Meme Battle
+
+- No image uploads: remove `S3_BUCKET` and `PUBLIC_MEDIA_BASE`, and the backend no longer needs a `/memes/*` path.
+- New database name and user: `trivia` / `trivia`.
 
 ## What to run
 
-- **Module and start command:** `app:app`, so `gunicorn -w 2 -b 0.0.0.0:5000 app:app`.
-- **Working directory:** the folder that holds `app.py`. That is the root of the zip, with no `backend/` subfolder.
+- **Start command:** `gunicorn -w 2 -b 0.0.0.0:5000 app:app`
+- **Working directory:** the folder that holds `app.py` (the root of the zip, with no `backend/` subfolder).
 - **Port:** 5000.
-- **Health check:** `GET /api/health` returns 200 `{"status":"ok"}` and does not touch the database. `/api/health/db` is for manual checks only, so do not use it for the ALB.
-- **Install:** `pip3 install -r requirements.txt` with the system Python on Amazon Linux 2023 (about 20-60 s). gunicorn ends up at `/usr/local/bin/gunicorn`; confirm with `which gunicorn`.
+- **Health check:** `GET /api/health` returns 200 `{"status":"ok"}` without touching the database. `/api/health/db` is for manual checks only, so do not use it for the ALB.
+- **Install:** `pip3 install -r requirements.txt`.
 
-## Build and upload the release zip
+## Build the release zip
+
+From the `backend/` folder:
 
 ```bash
-git clone https://github.com/salmafayed7/meme-battle && cd meme-battle/backend
-zip -r /tmp/backend.zip . -x '*.pyc' '__pycache__/*' 'uploads/*' '.env' '.venv/*' '.gitignore'
+zip -r /tmp/backend.zip . -x '*.pyc' '*__pycache__/*' '.env' '.venv/*' '.gitignore' 'tests/*'
 aws s3 cp /tmp/backend.zip s3://<bucket>/deploy/backend.zip --region us-east-1
 ```
 
-## `/etc/memebattle.env`
+## Environment file (read by the systemd unit)
 
-Read by systemd's `EnvironmentFile`: plain `KEY=value` lines, with no `export` and no quotes.
+Plain `KEY=value` lines, with no `export` and no quotes.
 
 ```
-DATABASE_URL=postgresql://memeadmin:<PASSWORD>@<rds-endpoint>:5432/memebattle
+DATABASE_URL=postgresql://trivia:<PASSWORD>@<rds-endpoint>:5432/trivia
 JWT_SECRET=<same long random string on every instance>
-S3_BUCKET=<bucket>
 SNS_TOPIC_ARN=<topic arn>
-PUBLIC_MEDIA_BASE=
 AWS_REGION=us-east-1
 DB_POOL_MAX=5
 ```
 
-- **`JWT_SECRET`:** use the same value on every instance, at least 32 characters. The app **refuses to start** without it, so a missing value shows up as a failed health check.
-- **`DATABASE_URL`:** URL-encode special characters in the password (`@`, `/`, `#`, `:`), or the connection string breaks.
-- **`PUBLIC_MEDIA_BASE`:** leave empty in production.
-- **`S3_BUCKET`:** if unset, uploads go to the instance's local disk and vanish when instances are replaced. It must be set in production.
+- **`JWT_SECRET`:** the same value on every instance, at least 32 characters. The app **refuses to start** without it, so a missing value shows up as a failed health check.
+- **`DATABASE_URL`:** URL-encode special characters in the password (`@`, `/`, `#`, `:`).
 - **`SNS_TOPIC_ARN`:** optional. If unset, notifications are skipped and nothing fails.
-- **AWS keys:** never put them on the instance. S3 and SNS use `LabInstanceProfile`.
+- **AWS keys:** never put them on the instance. SNS uses `LabInstanceProfile`.
 
 ## Things that will bite
 
 - **ASG health-check grace period:** 120-180 s, because the instance pip-installs on boot.
 - **CloudFront:** forward the `Authorization` header to the ALB, and do not cache `/api/*`.
-- **Connection budget:** `instances x 2 workers x DB_POOL_MAX` must stay under the RDS `max_connections` minus about 10. With the ASG capped at 4 instances that is 40, which fits a `db.t3.micro` once the Database teammate confirms the limit.
-- **Load testing:** `POST /api/login` is the CPU-heavy endpoint (scrypt password hashing), so it is the best one for triggering scaling.
+- **Connection budget:** `instances x 2 workers x DB_POOL_MAX` must stay under the RDS `max_connections`.
+- **Load testing:** `POST /api/login` is the CPU-heavy endpoint (password hashing), so use it to trigger scaling.
 - **No sticky sessions:** none are needed. Auth is a stateless JWT.
 
-## Updating a running deployment
+## Weekly winner (demo)
 
-Upload a new `backend.zip`, then run `aws autoscaling start-instance-refresh` with `MinHealthyPercentage` 50.
+On an instance, in the app folder, with the environment file loaded:
 
-## Debugging on an instance
+```bash
+set -a; source <env file>; set +a
+python3 weekly_winner.py
+```
 
-- `journalctl -u memebattle -f` shows the app logs.
-- `curl localhost:5000/api/health` should return 200.
+`source` runs the file as shell code, so quote values there if the password contains characters such as `&` or `;`.
 
 ## Tested so far
 
-- All API acceptance checks, run locally against Postgres.
-- S3 upload and SNS publish, run against a real AWS account with the lab user credentials.
+- `tests/acceptance.py` against local Postgres 18 (RDS will be 16) with gunicorn (2 workers), using the schema in `02-database.md` and placeholder questions.
 
-Not tested: running on EC2 with the instance profile, or against RDS.
-
-## Needed from Infrastructure
-
-The bucket name, the SNS topic ARN, and a note once the instances are up, so the section 10 curl tests can be run through the ALB.
+Not tested: real SNS publishing with this version, EC2 with the instance profile, or RDS.
