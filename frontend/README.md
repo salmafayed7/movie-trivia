@@ -33,8 +33,8 @@ Edit `js/config.js`:
 | `profile.html` + `js/profile.js` | games played, best score, accuracy, last 10 games |
 | `js/api.js` | `api(method, path, body)`: base URL, Bearer token, JSON errors, 401 handling; `API.*` helpers |
 | `js/mock.js`, `js/mock-questions.json` | fake backend + 60 sample questions (20 per difficulty) taken from the team's movie-picks questions |
-| `js/common.js` | DOM helper (`UI.el`, text only), toast, nav + dock, footer-safe helpers |
-| `css/style.css` | dark cinema theme, phone-first responsive rules |
+| `js/common.js` | DOM helper (`UI.el`, text only), toast, top nav (bottom tab bar on phones), logo dots, star rating, helpers |
+| `css/style.css` | Letterboxd-style theme (slate background, orange/green/blue dots, serif headings, green buttons and stars), phone-first responsive rules |
 
 ## Behaviours worth knowing
 

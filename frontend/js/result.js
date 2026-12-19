@@ -25,6 +25,7 @@
       UI.el('div', { class: 'panel' },
         UI.el('h1', { class: 'center' }, 'Game over'),
         UI.el('div', { class: 'big-score' }, String(r.score), UI.el('small', null, ' / ' + r.max_score)),
+        UI.el('div', { class: 'result-stars' }, UI.stars(r.score, r.max_score)),
         UI.el('p', { class: 'sub center' }, r.correct_count + ' / ' + r.total + ' correct'),
         badges,
         UI.el('div', { class: 'actions' },

@@ -14,8 +14,8 @@
     }
     const w = d.players[0];
     const banner = UI.el('section', { class: 'winner', 'aria-label': 'Weekly winner' },
-      UI.el('div', { class: 'trophy', 'aria-hidden': 'true' }, '\uD83C\uDFC6'),
-      UI.el('div', null, UI.el('div', { class: 'crown' }, '\uD83D\uDC51 WEEKLY WINNER'), UI.el('h2', null, w.username),
+      UI.el('div', { class: 'trophy', 'aria-hidden': 'true' }, '\u2605'),
+      UI.el('div', null, UI.el('div', { class: 'crown' }, 'Weekly winner'), UI.el('h2', null, w.username),
         UI.el('div', { class: 'hint' }, w.games_played + (w.games_played === 1 ? ' game' : ' games') + ' played')),
       UI.el('div', { class: 'wscore' }, String(w.score), UI.el('small', null, 'best score')));
     const rows = d.players.map((p) =>

@@ -133,7 +133,7 @@ Edge cases you must handle:
 
 ## 5. Look and feel
 
-- Cinema theme: dark background, warm accent (popcorn yellow / film red), big readable type, rounded cards. Works on a **phone** (students will open it on phones during the demo): single column, large tap targets (min 48 px), no horizontal scroll.
+- Letterboxd-style theme: slate background (#14181c), three overlapping dots (orange, green, blue) as the logo, serif headings, green buttons and green rating stars, flat square-ish cards. Works on a **phone** (links become a bottom tab bar) (students will open it on phones during the demo): single column, large tap targets (min 48 px), no horizontal scroll.
 - Good contrast, visible focus outlines, buttons are real `<button>` elements, countdown not conveyed by colour alone.
 - Loading states (spinner or "Loading...") and clear error messages. No page should look broken when the API is slow.
 - Keep it light: no heavy libraries. Small CSS, small JS. Fonts: system fonts are fine.

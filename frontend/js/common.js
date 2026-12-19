@@ -43,13 +43,18 @@
     const here = location.pathname.split('/').pop() || 'index.html';
     const playing = here === 'play.html' || here === 'result.html' || here === 'home.html';
     const items = [
-      ['home.html', '\uD83C\uDFAC', 'Play'],
-      ['leaderboard.html', '\uD83C\uDFC6', 'Leaderboard'],
-      ['profile.html', '\uD83D\uDC64', 'Profile']
+      ['home.html', 'Play'],
+      ['leaderboard.html', 'Leaderboard'],
+      ['profile.html', 'Profile']
     ];
     const user = Auth.user();
     nav.append(
-      el('a', { class: 'brand', href: 'home.html' }, 'Movie Trivia'),
+      el('a', { class: 'brand', href: 'home.html' }, dots(), 'Movie Trivia'),
+      el('nav', { class: 'links', 'aria-label': 'Main' },
+        ...items.map(([href, label]) => {
+          const active = href === here || (href === 'home.html' && playing);
+          return el('a', { href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null }, label);
+        })),
       el('div', { class: 'who' },
         user ? el('span', { class: 'uname' }, user.username) : null,
         el('button', {
@@ -59,13 +64,18 @@
           }
         }, 'Log out'))
     );
-    document.body.append(el('nav', { class: 'dock', 'aria-label': 'Main' },
-      ...items.map(([href, icon, label]) => {
-        const active = href === here || (href === 'home.html' && playing);
-        return el('a', { href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
-          el('span', { class: 'ico', 'aria-hidden': 'true' }, icon),
-          el('span', { class: 'lbl' }, label));
-      })));
+  }
+
+  // The three overlapping dots (orange, green, blue).
+  function dots() {
+    return el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i'));
+  }
+
+  // Score -> 0..5 stars in half-star steps, like a film rating. Example: stars(1400, 2000) = "3.5 stars".
+  function stars(score, max) {
+    const half = Math.max(0, Math.min(10, Math.round((score / (max || 1)) * 10)));
+    const text = '\u2605'.repeat(Math.floor(half / 2)) + (half % 2 ? '\u00BD' : '');
+    return el('span', { class: 'stars', role: 'img', 'aria-label': (half / 2) + ' out of 5 stars' }, text || '\u2606');
   }
 
   const fmtDate = (iso) => {
@@ -87,5 +97,5 @@
     if (m) { sessionStorage.removeItem('flash'); toast(m, 'error'); }
   }
 
-  window.UI = { el, toast, requireAuth, renderNav, fmtDate, gameIdOrHome, flash };
+  window.UI = { el, dots, stars, toast, requireAuth, renderNav, fmtDate, gameIdOrHome, flash };
 })();
