@@ -49,7 +49,7 @@ def _find_game(cur, uid, game_id):
     except ValueError:
         raise ApiError(404, "Game not found.")
     cur.execute(
-        "SELECT id::text AS id, status, score, total_questions FROM games "
+        "SELECT id::text AS id, status, score, total_questions, difficulty FROM games "
         "WHERE id = %s AND user_id = %s",
         (game_id, uid),
     )
@@ -266,6 +266,7 @@ def result(cur, uid, game_id):
     cur.execute("SELECT max(score) AS best FROM games WHERE user_id = %s AND status = 'finished'", (uid,))
     return {
         "game_id": game["id"],
+        "difficulty": game["difficulty"],
         "score": game["score"],
         "max_score": game["total_questions"] * MAX_POINTS_PER_QUESTION,
         "correct_count": sum(1 for a in answers if a["correct"]),
@@ -291,7 +292,7 @@ def user_stats(cur, uid):
     )
     stats.update(cur.fetchone())
     cur.execute(
-        """SELECT g.id::text AS game_id, g.score, g.finished_at,
+        """SELECT g.id::text AS game_id, g.score, g.difficulty, g.finished_at,
                   (SELECT count(*) FROM game_questions gq
                    WHERE gq.game_id = g.id AND gq.is_correct) AS correct_count
            FROM games g WHERE g.user_id = %s AND g.status = 'finished'
@@ -301,6 +302,7 @@ def user_stats(cur, uid):
     stats["recent"] = [
         {
             "game_id": r["game_id"],
+            "difficulty": r["difficulty"],
             "score": r["score"],
             "correct_count": r["correct_count"],
             "finished_at": r["finished_at"].astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

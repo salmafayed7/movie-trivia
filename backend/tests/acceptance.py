@@ -161,6 +161,7 @@ def main():
     res = expect("result", call("GET", r_url, token=token), 200)
     check("result totals", res["score"] == total and res["max_score"] == 2000 and res["total"] == 10
           and res["is_personal_best"] is True and len(res["answers"]) == 10, res)
+    check("result difficulty", res.get("difficulty") == "mixed", res.get("difficulty"))
     check("timeout has no answer", res["answers"][1]["your_answer"] is None, res["answers"][1])
     check("correct_count", res["correct_count"] == sum(a["correct"] for a in res["answers"]), res)
 
@@ -179,6 +180,8 @@ def main():
     check("stats totals", stats["games_played"] == 1 and stats["best_score"] == total
           and stats["total_answered"] == 10 and stats["recent"][0]["game_id"] == gid
           and stats["recent"][0]["finished_at"].endswith("Z"), stats)
+
+    check("recent difficulty", stats["recent"][0].get("difficulty") == "mixed", stats["recent"][0])
 
     print("\n%d failure(s)" % len(failures))
     return 1 if failures else 0

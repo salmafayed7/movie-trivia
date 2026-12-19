@@ -122,6 +122,7 @@ Always reveal `correct_answer` in the response (the question is over at that poi
 ```json
 {
   "game_id": "6f1c...",
+  "difficulty": "mixed",
   "score": 1450,
   "max_score": 2000,
   "correct_count": 8,
@@ -158,7 +159,7 @@ Always reveal `correct_answer` in the response (the question is over at that poi
 ```json
 {
   "games_played": 12, "best_score": 1740, "total_correct": 71, "total_answered": 120,
-  "recent": [{"game_id": "6f1c...", "score": 1450, "correct_count": 8, "finished_at": "2026-12-19T10:21:05Z"}]
+  "recent": [{"game_id": "6f1c...", "difficulty": "mixed", "score": 1450, "correct_count": 8, "finished_at": "2026-12-19T10:21:05Z"}]
 }
 ```
 Finished games only; `recent` = last 10, newest first, ISO 8601 UTC. New user: zeros and `[]`.
