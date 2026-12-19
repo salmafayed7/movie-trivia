@@ -183,10 +183,10 @@ button:focus-visible, a:focus-visible, .drop:focus-visible { outline: 2px solid 
   box-shadow: 0 0 0 1px var(--magenta), 0 16px 44px rgba(255, 43, 214, .4);
 }
 .meme-card:disabled { cursor: default; }
-.meme-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 14px; display: block; background: #000; }
-.meme-card .caption { padding: 12px 6px 4px; font-weight: 800; font-size: 17px; word-break: break-word; }
+.meme-card img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 14px; display: block; background: #07061a; }
+.meme-card .caption { padding: 12px 70px 4px 6px; font-weight: 800; font-size: 17px; word-break: break-word; }
 .meme-card .key {
-  position: absolute; top: 22px; left: 22px; background: rgba(0, 0, 0, .75); color: var(--cyan);
+  position: absolute; bottom: 16px; right: 16px; background: rgba(0, 0, 0, .75); color: var(--cyan);
   border: 1px solid var(--cyan); padding: 2px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
 }
 .meme-card.win {
@@ -194,11 +194,12 @@ button:focus-visible, a:focus-visible, .drop:focus-visible { outline: 2px solid 
   box-shadow: 0 0 0 3px rgba(182, 255, 59, .3), 0 0 50px rgba(182, 255, 59, .5);
 }
 .meme-card.win::after {
-  content: "★ WINNER"; position: absolute; top: 20px; right: 20px; background: var(--lime); color: #0b1400;
+  content: "★ WINNER"; position: absolute; bottom: 14px; right: 14px; background: var(--lime); color: #0b1400;
   font-family: var(--display); font-weight: 900; font-size: 13px; letter-spacing: .08em; padding: 4px 12px;
   border-radius: 999px; animation: pop .3s ease both;
 }
 @keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.meme-card.win .key { display: none; }
 .meme-card.lose { opacity: .25; transform: scale(.93); filter: grayscale(1); }
 .battle-meta { text-align: center; color: var(--cyan); margin-top: 22px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
 
@@ -218,7 +219,7 @@ button:focus-visible, a:focus-visible, .drop:focus-visible { outline: 2px solid 
   border: 2px solid var(--yellow); border-radius: 24px; padding: 20px; margin-bottom: 26px;
   box-shadow: 0 0 50px rgba(255, 225, 77, .25);
 }
-.winner img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+.winner img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 16px; background: #07061a; }
 .winner .crown { font-size: 13px; letter-spacing: .18em; color: var(--yellow); font-weight: 900; text-shadow: 0 0 12px rgba(255, 225, 77, .7); }
 .winner h2 { margin: 6px 0; font-family: var(--display); font-size: 32px; text-transform: uppercase; letter-spacing: .04em; word-break: break-word; }
 .rank-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
@@ -232,7 +233,7 @@ button:focus-visible, a:focus-visible, .drop:focus-visible { outline: 2px solid 
 .rank-item:nth-child(2) .n { color: #d7dcf5; text-shadow: 0 0 10px #aab; }
 .rank-item:nth-child(3) .n { color: #ff9a55; text-shadow: 0 0 10px #ff9a55; }
 .rank-item .n { font-family: var(--display); font-size: 22px; font-weight: 900; color: var(--muted); text-align: center; }
-.rank-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+.rank-item img { width: 64px; height: 64px; object-fit: contain; border-radius: 10px; background: #07061a; }
 .rank-item .cap { font-weight: 800; word-break: break-word; }
 .rank-item .by { color: var(--muted); font-size: 14px; }
 .rank-item .v { font-family: var(--display); font-weight: 900; color: var(--lime); white-space: nowrap; text-shadow: 0 0 10px rgba(182, 255, 59, .5); }
@@ -241,7 +242,7 @@ button:focus-visible, a:focus-visible, .drop:focus-visible { outline: 2px solid 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; }
 .tile { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 10px; transition: transform .14s, border-color .14s, box-shadow .14s; box-shadow: var(--shadow); }
 .tile:hover { transform: translateY(-5px); border-color: var(--magenta); box-shadow: 0 0 28px rgba(255, 43, 214, .35); }
-.tile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+.tile img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 10px; display: block; background: #07061a; }
 .tile .cap { margin-top: 10px; font-weight: 800; word-break: break-word; }
 .tile .v { color: var(--lime); font-weight: 800; font-size: 14px; }
 
