@@ -15,6 +15,8 @@ GRACE_SECONDS = 1.5
 MAX_POINTS_PER_QUESTION = 200
 DIFFICULTIES = ("mixed", "easy", "medium", "hard")
 LEADERBOARD_SIZE = 50
+# Leaderboard points = game score x weight. A game's own score (max 2000) is not changed.
+LEADERBOARD_WEIGHTS = {"easy": 1.0, "medium": 1.5, "hard": 2.0, "mixed": 1.5}
 
 
 def shuffled_options(game_id, position, correct_answer, incorrect_answers):
@@ -34,6 +36,10 @@ def score_answer(answer, correct_answer, elapsed):
         return False, False, 0
     bonus = min(1.0, max(0.0, 1 - elapsed / TIME_LIMIT))
     return True, False, 100 + int(100 * bonus + 0.5)
+
+
+def leaderboard_score(score, difficulty):
+    return int(score * LEADERBOARD_WEIGHTS[difficulty] + 0.5)
 
 
 def _find_game(cur, uid, game_id):
@@ -146,7 +152,7 @@ def submit_answer(cur, uid, game_id, body):
     cur.execute(
         """SELECT gq.shown_at, gq.answered_at,
                   EXTRACT(EPOCH FROM (now() - gq.shown_at)) AS elapsed,
-                  q.correct_answer, q.incorrect_answers, g.status, g.total_questions
+                  q.correct_answer, q.incorrect_answers, g.status, g.total_questions, g.difficulty
            FROM game_questions gq
            JOIN games g     ON g.id = gq.game_id
            JOIN questions q ON q.id = gq.question_id
@@ -179,8 +185,9 @@ def submit_answer(cur, uid, game_id, body):
     new_leader_score = None
     if finished:
         top = leaderboard_rows(cur, *week_bounds(cur), limit=1)  # before this game counts
-        if score > 0 and (not top or score > top[0]["score"]):
-            new_leader_score = score
+        weighted = leaderboard_score(score, row["difficulty"])
+        if weighted > 0 and (not top or weighted > top[0]["score"]):
+            new_leader_score = weighted
         cur.execute("UPDATE games SET status = 'finished', finished_at = now() WHERE id = %s", (game["id"],))
 
     response = {
@@ -202,10 +209,13 @@ def week_bounds(cur):
 
 
 def leaderboard_rows(cur, start, end, limit=LEADERBOARD_SIZE):
-    """Best finished game per user in [start, end), ranked."""
+    """Best finished game per user in [start, end), ranked by weighted score."""
     cur.execute(
         """WITH week AS (
-             SELECT user_id, score, finished_at FROM games
+             SELECT user_id, finished_at,
+                    round(score * CASE difficulty WHEN 'easy' THEN %(easy)s WHEN 'medium' THEN %(medium)s
+                                                  WHEN 'hard' THEN %(hard)s ELSE %(mixed)s END::numeric)::int AS score
+             FROM games
              WHERE status = 'finished' AND finished_at >= %(start)s AND finished_at < %(end)s
            ),
            best AS (
@@ -218,7 +228,7 @@ def leaderboard_rows(cur, start, end, limit=LEADERBOARD_SIZE):
            FROM best b JOIN users u ON u.id = b.user_id
            ORDER BY b.score DESC, b.finished_at ASC, b.user_id
            LIMIT %(limit)s""",
-        {"start": start, "end": end, "limit": limit},
+        {"start": start, "end": end, "limit": limit, **LEADERBOARD_WEIGHTS},
     )
     return cur.fetchall()
 

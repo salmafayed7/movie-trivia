@@ -173,7 +173,7 @@ def main():
         check("outside top 50", not mine, mine)
     else:
         check("leaderboard matches result",
-              mine == [{"rank": res["week_rank"], "username": name, "score": total, "games_played": 1}], mine)
+              mine == [{"rank": res["week_rank"], "username": name, "score": int(total * 1.5 + 0.5), "games_played": 1}], mine)  # mixed game: x1.5
 
     stats = expect("stats", call("GET", "/me/stats", token=token), 200)
     check("stats totals", stats["games_played"] == 1 and stats["best_score"] == total

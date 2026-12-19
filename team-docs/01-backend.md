@@ -31,7 +31,7 @@ Browser -> CloudFront -+-> S3                 (static website files, path /)
 **Game rules (so you understand the data):**
 - A game = 10 questions, 15 seconds each, one at a time.
 - Correct answer = 100 points + speed bonus up to 100 (faster = more). Wrong or timed out = 0. Max score per game = 2000.
-- Weekly leaderboard (Monday to Sunday, UTC) = each player's **best single game** that week.
+- Weekly leaderboard (Monday to Sunday, UTC) = each player's **best single game** that week, **weighted by difficulty**: easy x1, medium x1.5, hard x2, mixed x1.5 (rounded). A game's own score stays out of 2000; leaderboard scores go up to 4000.
 
 ---
 
@@ -151,6 +151,7 @@ Always reveal `correct_answer` in the response (the question is over at that poi
 - `week_start`/`week_end` are `YYYY-MM-DD`, **Monday to Sunday**, computed in **UTC**.
 - One row per user: their **best finished game** finished inside the week. `games_played` = their finished games that week.
 - Sort by `score` desc, then earlier `finished_at`, then `user_id`. `rank` = 1-based position. Limit 50. Empty week: `"players": []`.
+- `score` here is the **weighted** score (see the game rules), and "best game" means best weighted score. `week_rank` and the new-leader and weekly-winner messages use it too. `is_personal_best` and `/me/stats` use raw scores.
 - The frontend treats `players[0]` as the **weekly winner**. Only `week=current` is used; ignore other values.
 
 ### `GET /api/me/stats`  (protected)
