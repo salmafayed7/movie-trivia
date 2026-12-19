@@ -88,7 +88,7 @@ def fetch_difficulty(cat_id, token, difficulty):
         elif code == 5:                         # rate limited: wait and retry the same request
             print("  rate limited, waiting 10 s")
             time.sleep(10)
-        elif code == 1 and amount > 1:           # fewer than `amount` left: ask for a smaller batch
+        elif code in (1, 4) and amount > 1:      # fewer than `amount` left (with a token this is code 4)
             amount = max(1, amount // 2)
         elif code in (1, 4):                     # nothing left for this difficulty
             return
