@@ -1,5 +1,5 @@
 (function () {
-  if (Auth.token()) { location.replace('battle.html'); return; }
+  if (Auth.token()) { location.replace('home.html'); return; }
 
   const $ = (id) => document.getElementById(id);
   let mode = 'login';
@@ -27,7 +27,6 @@
     btn.title = show ? 'Hide password' : 'Show password';
     input.focus();
   });
-
   $('tab-login').onclick = () => setMode('login');
   $('tab-register').onclick = () => setMode('register');
 
@@ -39,7 +38,9 @@
     const err = $('err');
     err.textContent = '';
 
-    if (username.length < 3) return (err.textContent = 'Username must be at least 3 characters.');
+    if (!/^[A-Za-z0-9_.-]{3,30}$/.test(username)) {
+      return (err.textContent = 'Username: 3-30 characters, letters, numbers, _ . -');
+    }
     if (mode === 'register' && !/^\S+@\S+\.\S+$/.test(email)) return (err.textContent = 'Enter a valid email.');
     if (password.length < 6) return (err.textContent = 'Password must be at least 6 characters.');
 
@@ -50,7 +51,7 @@
         ? await API.login(username, password)
         : await API.register(username, email, password);
       Auth.save(data);
-      location.href = 'battle.html';
+      location.href = 'home.html';
     } catch (ex) {
       err.textContent = ex.message;
       btn.disabled = false;

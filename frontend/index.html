@@ -2,12 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Meme Battle</title>
-  <script src="js/config.js?v=10"></script>
-  <script src="js/api.js?v=10"></script>
-  <script>
-    location.replace(Auth.token() ? 'battle.html' : 'login.html');
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Movie Trivia Battle</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
-<body></body>
+<body>
+  <main>
+    <div class="panel auth-box">
+      <h1 class="center">🎬 Movie Trivia Battle</h1>
+      <p class="sub center">10 film questions. 15 seconds each. Beat the clock, win the week.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" id="tab-login" class="on" role="tab">Log in</button>
+        <button type="button" id="tab-register" role="tab">Register</button>
+      </div>
+
+      <form id="form" novalidate>
+        <label for="username">Username</label>
+        <input type="text" id="username" autocomplete="username" required minlength="3" maxlength="30">
+
+        <div id="email-row" hidden>
+          <label for="email">Email</label>
+          <input type="email" id="email" autocomplete="email">
+        </div>
+
+        <label for="password">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="password" autocomplete="current-password" required minlength="6">
+          <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password" aria-pressed="false" title="Show password">👁️</button>
+        </div>
+        <div class="hint" id="pw-hint" hidden>At least 6 characters. Username: 3-30 letters, numbers, _ . -</div>
+
+        <div class="error-text" id="err" role="alert"></div>
+        <button class="btn" id="submit" type="submit" style="width:100%;margin-top:8px">Log in</button>
+      </form>
+      <p class="hint center" id="mock-hint" hidden>Demo mode: try <b>demo</b> / <b>password</b>, or register.</p>
+    </div>
+  </main>
+  <footer class="foot">Questions from <a href="https://opentdb.com" target="_blank" rel="noopener">Open Trivia DB (opentdb.com)</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</footer>
+
+  <script src="js/config.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/mock.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/login.js?v=3"></script>
+</body>
 </html>

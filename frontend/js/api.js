@@ -1,5 +1,6 @@
-// API client. Implements the agreed contract (see README.md).
-// Auth: JWT in the Authorization: Bearer header, stored in localStorage.
+// API client for the contract in 04-frontend.md section 2.
+// One function api(method, path, body) does everything: base URL, Bearer header, JSON, errors, 401 handling.
+// With CONFIG.USE_MOCK it calls js/mock.js instead of fetch().
 (function () {
   class ApiError extends Error {
     constructor(status, message) {
@@ -9,73 +10,74 @@
   }
 
   const Auth = {
-    token: () => localStorage.getItem('mb_token'),
+    token: () => localStorage.getItem('token'),
     user: () => {
-      try { return JSON.parse(localStorage.getItem('mb_user')); } catch (e) { return null; }
+      try { return JSON.parse(localStorage.getItem('user')); } catch (e) { return null; }
     },
     save(data) {
-      localStorage.setItem('mb_token', data.token);
-      localStorage.setItem('mb_user', JSON.stringify(data.user));
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
     },
     clear() {
-      localStorage.removeItem('mb_token');
-      localStorage.removeItem('mb_user');
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
     }
   };
 
-  async function http(method, path, opts) {
-    opts = opts || {};
-    const headers = {};
-    const token = Auth.token();
-    if (token) headers['Authorization'] = 'Bearer ' + token;
-    let body;
-    if (opts.json) {
-      headers['Content-Type'] = 'application/json';
-      body = JSON.stringify(opts.json);
-    } else if (opts.form) {
-      body = opts.form; // browser sets the multipart boundary itself
-    }
-    let res;
-    try {
-      res = await fetch(CONFIG.API_BASE + path, { method, headers, body });
-    } catch (e) {
-      throw new ApiError(0, 'Cannot reach the server. Check your connection.');
-    }
+  // /login and /register legitimately answer 401/409 with a message to show: no redirect for them.
+  const NO_REDIRECT = ['/login', '/register'];
+
+  async function api(method, path, body) {
     let data = null;
-    try { data = await res.json(); } catch (e) { /* empty or non-JSON body */ }
-    if (!res.ok) {
-      // Expired/invalid token on a protected call: send the user to log in.
-      if (res.status === 401 && opts.redirect401 !== false) {
-        Auth.clear();
-        location.replace('login.html');
+    let status = 200;
+    if (CONFIG.USE_MOCK) {
+      try {
+        data = await window.MockAPI.request(method, path, body);
+      } catch (e) {
+        if (!(e instanceof ApiError)) throw e;
+        status = e.status;
+        data = { error: e.message };
       }
-      throw new ApiError(res.status, (data && data.error) || 'Request failed (' + res.status + ')');
+    } else {
+      const headers = {};
+      const token = Auth.token();
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      let payload;
+      if (body !== undefined) {
+        headers['Content-Type'] = 'application/json';
+        payload = JSON.stringify(body);
+      }
+      let res;
+      try {
+        res = await fetch(CONFIG.API_BASE + path, { method, headers, body: payload });
+      } catch (e) {
+        throw new ApiError(0, 'Cannot reach the server. Check your connection.');
+      }
+      status = res.status;
+      try { data = await res.json(); } catch (e) { data = null; }
+      if (!res.ok && !data) data = { error: 'Request failed (' + res.status + ')' };
+    }
+    if (status >= 400) {
+      if (status === 401 && !NO_REDIRECT.includes(path)) {
+        Auth.clear();
+        location.replace('index.html');
+      }
+      throw new ApiError(status, (data && data.error) || 'Request failed (' + status + ')');
     }
     return data;
   }
 
-  const real = {
-    register: (username, email, password) =>
-      http('POST', '/register', { json: { username, email, password }, redirect401: false }),
-    login: (username, password) =>
-      http('POST', '/login', { json: { username, password }, redirect401: false }),
-    battle: () => http('GET', '/battle'),
-    vote: (battle_id, winner_id) => http('POST', '/vote', { json: { battle_id, winner_id } }),
-    leaderboard: (week) =>
-      http('GET', '/leaderboard?week=' + encodeURIComponent(week || 'current'), { redirect401: false }),
-    uploadMeme: (file, caption) => {
-      const form = new FormData();
-      form.append('file', file);
-      form.append('caption', caption);
-      return http('POST', '/memes', { form });
-    },
-    myMemes: () => http('GET', '/me/memes')
+  const API = {
+    register: (username, email, password) => api('POST', '/register', { username, email, password }),
+    login: (username, password) => api('POST', '/login', { username, password }),
+    startGame: (difficulty) => api('POST', '/games', { difficulty }),
+    question: (id) => api('GET', '/games/' + encodeURIComponent(id) + '/question'),
+    answer: (id, position, answer) =>
+      api('POST', '/games/' + encodeURIComponent(id) + '/answer', { position, answer }),
+    result: (id) => api('GET', '/games/' + encodeURIComponent(id) + '/result'),
+    leaderboard: () => api('GET', '/leaderboard?week=current'),
+    stats: () => api('GET', '/me/stats')
   };
-
-  // Pick real or mock at call time so config changes take effect on reload.
-  const API = new Proxy({}, {
-    get: (_, name) => (...args) => (CONFIG.USE_MOCK ? window.MockAPI : real)[name](...args)
-  });
 
   window.ApiError = ApiError;
   window.Auth = Auth;

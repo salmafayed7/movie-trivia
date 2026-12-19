@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play · Movie Trivia Battle</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <header id="nav"></header>
+  <main>
+    <section class="panel hero">
+      <div class="big-emoji" aria-hidden="true">🍿</div>
+      <h1 id="greet">Ready to play?</h1>
+      <p class="sub">Answer fast: a correct answer is worth 100 points plus up to 100 for speed.</p>
+      <div class="rules">
+        <span class="chip"><b>10</b> questions</span>
+        <span class="chip"><b>15</b> seconds each</span>
+        <span class="chip">max <b>2000</b> points</span>
+      </div>
+
+      <form id="start-form">
+        <fieldset class="seg">
+          <legend>Difficulty</legend>
+          <input type="radio" name="difficulty" id="d-mixed" value="mixed" checked><label class="seg-label" for="d-mixed">Mixed</label>
+          <input type="radio" name="difficulty" id="d-easy" value="easy"><label class="seg-label" for="d-easy">Easy</label>
+          <input type="radio" name="difficulty" id="d-medium" value="medium"><label class="seg-label" for="d-medium">Medium</label>
+          <input type="radio" name="difficulty" id="d-hard" value="hard"><label class="seg-label" for="d-hard">Hard</label>
+        </fieldset>
+        <button class="btn big" id="start" type="submit">Start game</button>
+        <div class="error-text" id="err" role="alert"></div>
+      </form>
+      <p class="best" id="best" hidden>Your best score: <b id="best-v">0</b></p>
+    </section>
+  </main>
+  <footer class="foot">Questions from <a href="https://opentdb.com" target="_blank" rel="noopener">Open Trivia DB (opentdb.com)</a>, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</footer>
+
+  <script src="js/config.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/mock.js?v=3"></script>
+  <script src="js/common.js?v=3"></script>
+  <script src="js/home.js?v=3"></script>
+</body>
+</html>

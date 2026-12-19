@@ -1,66 +1,52 @@
-# Meme Battle: Frontend
+# Movie Trivia Battle: frontend
 
-Plain HTML, CSS and JavaScript. No build step. Hosted on S3 and served through CloudFront.
+Plain HTML/CSS/JS, no build step, no framework. Built against `04-frontend.md` and the API contract in `01-backend.md`.
 
-## Run locally (demo mode, no backend needed)
+## Run locally
 
 ```
-cd project/frontend
+cd frontend
 python -m http.server 8080
 ```
-
-Open http://localhost:8080. `js/config.js` has `USE_MOCK: true`, so a fake backend
-(`js/mock.js`, data in localStorage) answers every call exactly like the real API.
-Demo login: `memelord` / `password`, or register a new user.
-To reset the fake data, run `MockAPI.reset()` in the browser console.
+Open http://localhost:8080. It starts in **demo mode** (`USE_MOCK: true` in `js/config.js`): a fake backend in `js/mock.js` implements the whole contract in the browser, so no server is needed. Demo login: `demo` / `password`, or register.
 
 ## Switch to the real backend
 
-In `js/config.js`:
-- set `USE_MOCK: false`
-- keep `API_BASE: '/api'` in production (CloudFront routes `/api/*` to the load balancer)
-- for local Flask testing use `API_BASE: 'http://localhost:5000/api'` (Flask needs `flask-cors`)
+Edit `js/config.js`:
 
-## API contract
+| Where | `USE_MOCK` | `API_BASE` |
+|---|---|---|
+| Local, Flask on port 5000 | `false` | `'http://localhost:5000/api'` |
+| Production (CloudFront) | `false` | `'/api'` |
 
-All paths start with `/api`. JSON bodies except the upload. Auth is a JWT in
-`Authorization: Bearer <token>`. Errors look like `{"error": "message"}`.
-
-| Endpoint | Request | Success | Errors |
-|---|---|---|---|
-| `POST /register` | `{username, email, password}` | `201 {token, user:{id, username}}` | 409 taken, 400 invalid |
-| `POST /login` | `{username, password}` | `200 {token, user:{id, username}}` | 401 |
-| `GET /battle` | none | `200 {battle_id, a:{id,url,caption}, b:{id,url,caption}}` | 404 no pair available |
-| `POST /vote` | `{battle_id, winner_id}` | `200 {ok:true}` | 409 repeat vote, 403 own meme |
-| `GET /leaderboard?week=current` | none | `200 {week_start, week_end, memes:[{id,url,caption,votes,rank,uploader}]}` | |
-| `POST /memes` | multipart `file` + `caption` | `201 {id,url,caption}` | 413 over 5 MB, 415 wrong type |
-| `GET /me/memes` | none | `200 [{id,url,caption,votes}]` | |
+(The backend allows CORS from `http://localhost:8080` only, so serve the site on port 8080.)
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `login.html`, `js/login.js` | Login and register |
-| `battle.html`, `js/battle.js` | Two memes, click or press 1/2 to vote |
-| `upload.html`, `js/upload.js` | Pick image, validate, caption, upload |
-| `leaderboard.html`, `js/leaderboard.js` | Weekly winner and ranking |
-| `mine.html`, `js/mine.js` | The user's uploads |
-| `js/api.js` | Real API client (fetch) |
-| `js/mock.js` | Fake backend for development and demos |
-| `js/common.js` | DOM helper, toasts, nav, auth guard |
+| `index.html` + `js/login.js` | login / register (tabs, show-password button) |
+| `home.html` + `js/home.js` | welcome, difficulty (Mixed/Easy/Medium/Hard), Start game, best score |
+| `play.html` + `js/play.js` | the game: question, 4 options (click or keys 1-4), countdown, feedback |
+| `result.html` + `js/result.js` | score, correct count, personal-best badge, week rank, answer review |
+| `leaderboard.html` + `js/leaderboard.js` | weekly winner banner + table, own row highlighted, refresh every 30 s |
+| `profile.html` + `js/profile.js` | games played, best score, accuracy, last 10 games |
+| `js/api.js` | `api(method, path, body)`: base URL, Bearer token, JSON errors, 401 handling; `API.*` helpers |
+| `js/mock.js`, `js/mock-questions.json` | fake backend + 30 real film questions from opentdb.com |
+| `js/common.js` | DOM helper (`UI.el`, text only), toast, nav + dock, footer-safe helpers |
+| `css/style.css` | dark cinema theme, phone-first responsive rules |
 
-All user text is rendered with `textContent` (never `innerHTML`), which protects the
-token in localStorage from XSS via captions or usernames.
+## Behaviours worth knowing
 
-## Deploy to S3 and CloudFront (us-east-1)
+- **The server decides the time and the score.** The countdown is display only (`seconds_left` from the server). The page only sends `answer: null` when the display reaches 0. A refresh calls `/question` again and the timer continues.
+- **Double click / two tabs:** only one answer is sent; a `409` on `/answer` just loads the next question.
+- **401 on a protected call** clears the token and goes to `index.html` (not for `/login` and `/register`, which show their message).
+- **Errors:** the `error` string from the API is shown as is.
+- **All API text** (questions, answers, usernames) is inserted with `textContent`, never `innerHTML`.
+- The Open Trivia DB attribution (CC BY-SA 4.0) is in the footer of every page.
+- Token and user are stored in `localStorage` as `token` and `user`. The mock keeps its data in `tb_mock`.
+- Mock extras: hard difficulty returns `503 Not enough questions yet` (the 30 sample questions contain only 6 hard ones); five fake players fill the leaderboard.
 
-1. Set `USE_MOCK: false` in `js/config.js`.
-2. Create an S3 bucket in us-east-1 and upload the contents of this folder (keep the `css/` and `js/` folders).
-3. Create a CloudFront distribution:
-   - Default behaviour: origin = the S3 bucket. Use an Origin Access Control so the bucket stays private, and set the default root object to `index.html`.
-   - Second behaviour: path `/api/*`, origin = the Application Load Balancer. Allow all HTTP methods, forward the `Authorization` header, and disable caching for this behaviour.
-4. After changing files, invalidate `/*` in CloudFront.
-5. Open the CloudFront domain, register, and test a vote end to end.
+## Deploy
 
-If the Learner Lab blocks Origin Access Control, make the bucket serve static website
-hosting and use that website endpoint as the CloudFront origin.
+The deployable site is the contents of this folder (Infrastructure uploads it to S3 under `site/` and invalidates CloudFront). Before handing over: `USE_MOCK: false`, `API_BASE: '/api'`. After changing CSS/JS, bump the `?v=N` on the `<script>`/`<link>` tags (or rely on the invalidation).

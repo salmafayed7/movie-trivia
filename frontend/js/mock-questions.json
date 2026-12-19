@@ -1,0 +1,332 @@
+[
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "In \"ALF\", what was ALF's real name?",
+  "correct_answer": "Gordon Shumway",
+  "incorrect_answers": [
+   "Gordon Milipp",
+   "Gordon Foster",
+   "Gordon von Gam"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "What was the name of the actor who played Leatherface in the 1974 horror film, The Texas Chainsaw Massacre?",
+  "correct_answer": "Gunnar Hansen",
+  "incorrect_answers": [
+   "Edwin Neal",
+   "John Dugan",
+   "Joe Bill Hogan"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "In which film does Humphrey Bogart say the famous line, \"Here's looking at you, kid\"?",
+  "correct_answer": "Casablanca",
+  "incorrect_answers": [
+   "The Maltese Falcon",
+   "The Treasure of the Sierra Madre",
+   "Citizen Kane"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "What historical time period was the center of the Assassin’s Creed movie (2016)?",
+  "correct_answer": "Spanish Inquisition",
+  "incorrect_answers": [
+   "Victorian England",
+   "French Revolution",
+   "Colonial America"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "What is the birth name of Michael Keaton?",
+  "correct_answer": "Michael Douglas",
+  "incorrect_answers": [
+   "Michael Fox",
+   "Michael Richards",
+   "Michael Kane"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Which 1958 movie starred Kirk Douglas and Tony Curtis as half-brothers Einar and Eric?",
+  "correct_answer": "The Vikings ",
+  "incorrect_answers": [
+   "The Long Ships",
+   "Prince Valiant",
+   "Spartacus"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who directed \"E.T. the Extra-Terrestrial\" (1982)?",
+  "correct_answer": "Steven Spielberg",
+  "incorrect_answers": [
+   "Stanley Kubrick",
+   "James Cameron",
+   "Tim Burton"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who plays \"Bruce Wayne\" in the 2008 movie \"The Dark Knight\"?",
+  "correct_answer": "Christian Bale",
+  "incorrect_answers": [
+   "Michael Caine",
+   "Ron Dean",
+   "Heath Ledger"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who starred as Bruce Wayne and Batman in Tim Burton's 1989 movie \"Batman\"?",
+  "correct_answer": "Michael Keaton",
+  "incorrect_answers": [
+   "George Clooney",
+   "Val Kilmer",
+   "Adam West"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who performed the opening theme song for the James Bond 007 movie \"Goldfinger\"?",
+  "correct_answer": "Shirley Basey",
+  "incorrect_answers": [
+   "Tom Jones",
+   "John Barry",
+   "Sheena Easton"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Which musical artist had a prominent role in the 2017 film \"Kingsman: The Golden Circle\"?",
+  "correct_answer": "Elton John",
+  "incorrect_answers": [
+   "Lady Gaga",
+   "Rihanna",
+   "Justin Bieber"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "At the end of the 2001 film \"Rat Race\", whose concert do the contestants crash?",
+  "correct_answer": "Smash Mouth",
+  "incorrect_answers": [
+   "Bowling for Soup",
+   "Sum 41",
+   "Linkin Park"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "In the movie Gremlins, after what time of day should you not feed Mogwai?",
+  "correct_answer": "Midnight",
+  "incorrect_answers": [
+   "Evening",
+   "Morning",
+   "Afternoon"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Leonardo Di Caprio won his first Best Actor Oscar for his performance in which film?",
+  "correct_answer": "The Revenant",
+  "incorrect_answers": [
+   "The Wolf Of Wall Street",
+   "Shutter Island",
+   "Inception"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Which movie released in 2016 features Superman and Batman fighting?",
+  "correct_answer": "Batman v Superman: Dawn of Justice",
+  "incorrect_answers": [
+   "Batman v Superman: Superapocalypse",
+   "Batman v Superman: Black of Knight",
+   "Batman v Superman: Knightfall"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "What is the orange and white bot's name in \"Star Wars: The Force Awakens\"?",
+  "correct_answer": "BB-8",
+  "incorrect_answers": [
+   "BB-3",
+   "AA-A",
+   "R2-D2"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who played Sgt. Gordon Elias in 'Platoon' (1986)?",
+  "correct_answer": "Willem Dafoe",
+  "incorrect_answers": [
+   "Charlie Sheen",
+   "Matt Damon",
+   "Johnny Depp"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "In the movie \"Scream\" who is Ghost Face?",
+  "correct_answer": "Billy Loomis and Stu Macher",
+  "incorrect_answers": [
+   "Dewey Riley",
+   "Sidney Prescott",
+   "Archie Prescott and Philip Marv"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Which actors made up the trio in \"The Good, the Bad, and the Ugly\"? ",
+  "correct_answer": "Clint Eastwood, Eli Wallach, and Lee Van Cleef",
+  "incorrect_answers": [
+   "Sergio Leone, Ennio Morricone, and Tonino Delli Colli",
+   "Yul Brynner, Steve McQueen, and Charles Bronson",
+   "Aldo Giuffrè, Mario Brega, and Luigi Pistilli"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Which actor played the main character in the 1990 film \"Edward Scissorhands\"?",
+  "correct_answer": "Johnny Depp",
+  "incorrect_answers": [
+   " Clint Eastwood",
+   "Leonardo DiCaprio",
+   "Ben Stiller"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "What was Marilyn Monroe`s character's first name in the film \"Some Like It Hot\"?",
+  "correct_answer": "Sugar",
+  "incorrect_answers": [
+   "Honey",
+   "Caramel",
+   "Candy"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Which of the following was not one of \"The Magnificent Seven\"?",
+  "correct_answer": "Clint Eastwood",
+  "incorrect_answers": [
+   "Steve McQueen",
+   "Charles Bronson",
+   "Robert Vaughn"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Which retired American football quarterback played himself in 'Ace Ventura: Pet Detective' and 'Little Nicky'?",
+  "correct_answer": "Dan Marino",
+  "incorrect_answers": [
+   "John Elway",
+   "Tom Brady",
+   "Joe Montana"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "What was Humphrey Bogart's middle name?",
+  "correct_answer": "DeForest",
+  "incorrect_answers": [
+   "DeWinter",
+   "Steven",
+   "Bryce"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "In what year does Jurassic World open in the \"Jurassic Park\" universe?",
+  "correct_answer": "2005",
+  "incorrect_answers": [
+   "2007",
+   "2015",
+   "2020"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who plays protagonist Ethan Hunt in the \"Mission: Impossible\" film-series?",
+  "correct_answer": "Tom Cruise",
+  "incorrect_answers": [
+   "Johnny Depp",
+   "Sean Connery",
+   "Pierce Brosnan"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "The killer in the 1981 film 'My Bloody Valentine' wears what sort of outfit?",
+  "correct_answer": "Mining gear",
+  "incorrect_answers": [
+   "Clown costume",
+   "Santa suit",
+   "Police uniform"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Which was the first of Alfred Hitchcock's movies to be filmed in colour?",
+  "correct_answer": "Rope",
+  "incorrect_answers": [
+   "Psycho",
+   "Vertigo",
+   "Rebecca"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who plays the character of Po in the Kung Fu Panda movies?",
+  "correct_answer": "Jack Black",
+  "incorrect_answers": [
+   "Mirana Jonnes",
+   "McConahey Ramses",
+   "Jim Petersson"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "What movie starring Bruce Willis contains the line \"I see dead people\"? ",
+  "correct_answer": "The Sixth Sense",
+  "incorrect_answers": [
+   "The Fifth Element",
+   "Die Hard",
+   "Armageddon"
+  ]
+ }
+]

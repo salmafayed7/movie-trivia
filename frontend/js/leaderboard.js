@@ -1,42 +1,45 @@
 (function () {
   UI.requireAuth();
   UI.renderNav();
+  const out = document.getElementById('out');
+  const me = ((Auth.user() || {}).username || '').toLowerCase();
 
-  const plural = (n) => n + (n === 1 ? ' vote' : ' votes');
-
-  async function load() {
-    const week = document.getElementById('week');
-    const winner = document.getElementById('winner');
-    const list = document.getElementById('list');
-    try {
-      const data = await API.leaderboard('current');
-      week.textContent = 'Week of ' + data.week_start + ' to ' + data.week_end;
-
-      if (!data.memes.length) {
-        list.replaceChildren(UI.el('div', { class: 'empty' }, 'No votes yet this week. Go battle!'));
-        return;
-      }
-
-      const top = data.memes[0];
-      winner.replaceChildren(UI.el('div', { class: 'winner' },
-        UI.el('img', { src: top.url, alt: top.caption }),
-        UI.el('div', {},
-          UI.el('div', { class: 'crown' }, '👑 WEEKLY WINNER'),
-          UI.el('h2', {}, top.caption),
-          UI.el('div', { class: 'by' }, 'by ' + top.uploader + ' · ' + plural(top.votes)))));
-
-      list.replaceChildren(...data.memes.map((m) => UI.el('li', { class: 'rank-item' },
-        UI.el('div', { class: 'n' }, '#' + m.rank),
-        UI.el('img', { src: m.url, alt: m.caption }),
-        UI.el('div', {},
-          UI.el('div', { class: 'cap' }, m.caption),
-          UI.el('div', { class: 'by' }, 'by ' + m.uploader)),
-        UI.el('div', { class: 'v' }, plural(m.votes)))));
-    } catch (e) {
-      week.textContent = '';
-      list.replaceChildren(UI.el('div', { class: 'empty' }, e.message));
+  function draw(d) {
+    document.getElementById('range').textContent = 'Week of ' + d.week_start + ' to ' + d.week_end + ' (UTC)';
+    const refresh = UI.el('button', { class: 'btn ghost small', type: 'button', onclick: load }, '\u21BB Refresh');
+    if (!d.players.length) {
+      out.replaceChildren(UI.el('div', { class: 'panel empty' }, 'No games yet this week. Be the first!',
+        UI.el('div', { class: 'actions' }, UI.el('a', { class: 'btn', href: 'home.html' }, 'Play now'))));
+      return;
     }
+    const w = d.players[0];
+    const banner = UI.el('section', { class: 'winner', 'aria-label': 'Weekly winner' },
+      UI.el('div', { class: 'trophy', 'aria-hidden': 'true' }, '\uD83C\uDFC6'),
+      UI.el('div', null, UI.el('div', { class: 'crown' }, '\uD83D\uDC51 WEEKLY WINNER'), UI.el('h2', null, w.username),
+        UI.el('div', { class: 'hint' }, w.games_played + (w.games_played === 1 ? ' game' : ' games') + ' played')),
+      UI.el('div', { class: 'wscore' }, String(w.score), UI.el('small', null, 'best score')));
+    const rows = d.players.map((p) =>
+      UI.el('tr', { class: p.username.toLowerCase() === me ? 'me' : null },
+        UI.el('td', { class: 'rk' }, '#' + p.rank),
+        UI.el('td', null, p.username + (p.username.toLowerCase() === me ? ' (you)' : '')),
+        UI.el('td', { class: 'num' }, String(p.score)),
+        UI.el('td', { class: 'num' }, String(p.games_played))));
+    out.replaceChildren(banner,
+      UI.el('div', { class: 'toolbar' }, UI.el('span', { class: 'hint' }, 'Each player\u2019s best game this week. Updates every 30 s.'), refresh),
+      UI.el('div', { class: 'panel table-wrap' },
+        UI.el('table', { class: 'tbl' },
+          UI.el('thead', null, UI.el('tr', null,
+            UI.el('th', null, 'Rank'), UI.el('th', null, 'Player'),
+            UI.el('th', { class: 'num' }, 'Best score'), UI.el('th', { class: 'num' }, 'Games'))),
+          UI.el('tbody', null, ...rows))));
   }
 
+  function load() {
+    API.leaderboard().then(draw).catch((e) => {
+      out.replaceChildren(UI.el('div', { class: 'panel center' }, UI.el('p', { class: 'error-text' }, e.message),
+        UI.el('button', { class: 'btn', type: 'button', onclick: load }, 'Try again')));
+    });
+  }
   load();
+  setInterval(load, 30000);
 })();

@@ -1,6 +1,5 @@
-// Shared UI helpers. All user-provided text is inserted with textContent (never innerHTML)
-// so captions and usernames cannot inject scripts (XSS), which matters because the JWT
-// lives in localStorage.
+// Shared UI helpers. ALL text that comes from the API (questions, usernames, answers) is inserted
+// with textContent / createTextNode, never innerHTML: the questions come from an outside source.
 (function () {
   function el(tag, attrs) {
     const node = document.createElement(tag);
@@ -27,48 +26,66 @@
     }
     const t = el('div', { class: 'toast ' + (type || '') }, message);
     box.append(t);
-    setTimeout(() => t.remove(), 3500);
+    setTimeout(() => t.remove(), 3800);
   }
 
   function requireAuth() {
-    if (!Auth.token()) location.replace('login.html');
+    if (!Auth.token()) location.replace('index.html');
   }
 
   function renderNav() {
+    showFlash();
     const nav = document.getElementById('nav');
     if (!nav) return;
     if (CONFIG.USE_MOCK) {
       document.body.prepend(el('div', { class: 'mock-banner' }, 'DEMO MODE: fake backend (js/config.js)'));
     }
     const here = location.pathname.split('/').pop() || 'index.html';
+    const playing = here === 'play.html' || here === 'result.html' || here === 'home.html';
     const items = [
-      ['battle.html', '\u2694\uFE0F', 'Battle'],
-      ['leaderboard.html', '\uD83C\uDFC6', 'Ranks'],
-      ['upload.html', '\uD83D\uDE80', 'Upload'],
-      ['mine.html', '\uD83D\uDDBC\uFE0F', 'My memes']
+      ['home.html', '\uD83C\uDFAC', 'Play'],
+      ['leaderboard.html', '\uD83C\uDFC6', 'Leaderboard'],
+      ['profile.html', '\uD83D\uDC64', 'Profile']
     ];
     const user = Auth.user();
-
-    // Slim top bar: brand on the left, player chip and logout on the right.
     nav.append(
-      el('a', { class: 'brand', href: 'battle.html' }, 'Meme Battle'),
+      el('a', { class: 'brand', href: 'home.html' }, 'Movie Trivia'),
       el('div', { class: 'who' },
         user ? el('span', { class: 'uname' }, user.username) : null,
         el('button', {
           class: 'btn ghost small', type: 'button', onclick: () => {
             Auth.clear();
-            location.href = 'login.html';
+            location.href = 'index.html';
           }
         }, 'Log out'))
     );
-
-    // Bottom dock, like a game hotbar.
     document.body.append(el('nav', { class: 'dock', 'aria-label': 'Main' },
-      ...items.map(([href, icon, label]) =>
-        el('a', { href, class: href === here ? 'active' : '', 'aria-current': href === here ? 'page' : null },
+      ...items.map(([href, icon, label]) => {
+        const active = href === here || (href === 'home.html' && playing);
+        return el('a', { href, class: active ? 'active' : '', 'aria-current': active ? 'page' : null },
           el('span', { class: 'ico', 'aria-hidden': 'true' }, icon),
-          el('span', { class: 'lbl' }, label)))));
+          el('span', { class: 'lbl' }, label));
+      })));
   }
 
-  window.UI = { el, toast, requireAuth, renderNav };
+  const fmtDate = (iso) => {
+    const d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  };
+
+  // Read ?game=<id> and send the player home if it is missing.
+  function gameIdOrHome() {
+    const id = new URLSearchParams(location.search).get('game');
+    if (!id) location.replace('home.html');
+    return id;
+  }
+
+  // Show a short message on the NEXT page (used when we redirect because of an error).
+  function flash(message) { sessionStorage.setItem('flash', message); }
+  function showFlash() {
+    const m = sessionStorage.getItem('flash');
+    if (m) { sessionStorage.removeItem('flash'); toast(m, 'error'); }
+  }
+
+  window.UI = { el, toast, requireAuth, renderNav, fmtDate, gameIdOrHome, flash };
 })();
