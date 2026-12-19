@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Seed Meme Battle with sample memes from the public Imgflip API.
+"""Seed Meme Battle with real memes from r/memes via the free https://meme-api.com (no API key).
+
+NSFW and spoiler posts are skipped. The content is user-posted, so review it before a demo.
 
 What it does (run it once):
-  1. GET https://api.imgflip.com/get_memes  (free, no API key)
+  1. Fetches a list of memes from meme-api.com
   2. Downloads the first N meme images
   3. Uploads them to your S3 bucket under the prefix (default "memes/"),
      or saves them to --local-dir for a dry run (no AWS needed)
@@ -24,7 +26,9 @@ import os
 import sys
 import urllib.request
 
-API_URL = "https://api.imgflip.com/get_memes"
+MEMEAPI_URL = "https://meme-api.com/gimme/%d"
+IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".webp")
+MAX_BYTES = 5 * 1024 * 1024
 HEADERS = {"User-Agent": "meme-battle-seed/1.0"}
 MAX_CAPTION = 140
 
@@ -38,6 +42,24 @@ def fetch(url, timeout=30):
 def sql_str(value):
     """Quote a string for SQL by doubling single quotes."""
     return "'" + value.replace("'", "''") + "'"
+
+
+def list_memeapi(count):
+    """Real memes from r/memes. Asks in batches of up to 50, de-duplicates, drops NSFW/spoilers."""
+    seen, out = set(), []
+    for _ in range(10):
+        if len(out) >= count:
+            break
+        data = json.loads(fetch(MEMEAPI_URL % min(50, max(5, count))))
+        for m in data.get("memes", []):
+            url = m.get("url", "")
+            ext = os.path.splitext(url.split("?")[0])[1].lower()
+            if url in seen or ext not in IMAGE_EXTS or m.get("nsfw") or m.get("spoiler"):
+                continue
+            seen.add(url)
+            out.append({"id": os.path.splitext(os.path.basename(url))[0], "name": m.get("title", "meme").strip() or "meme",
+                        "url": url, "prefix": "reddit_"})
+    return out[:count]
 
 
 def main():
@@ -66,18 +88,17 @@ def main():
     else:
         os.makedirs(args.local_dir, exist_ok=True)
 
-    print("Fetching meme list from Imgflip...")
-    data = json.loads(fetch(API_URL))
-    if not data.get("success"):
-        sys.exit("Imgflip returned an error: %s" % data.get("error_message"))
-    memes = data["data"]["memes"][: args.count]
+    print("Fetching memes from meme-api.com...")
+    memes = list_memeapi(args.count)
 
     rows = []
     for i, m in enumerate(memes, 1):
-        ext = os.path.splitext(m["url"])[1].lower() or ".jpg"
-        filename = "imgflip_%s%s" % (m["id"], ext)
+        ext = os.path.splitext(m["url"].split("?")[0])[1].lower() or ".jpg"
+        filename = "%s%s%s" % (m["prefix"], m["id"], ext)
         try:
             body = fetch(m["url"])
+            if len(body) > MAX_BYTES:
+                raise ValueError("over 5 MB")
         except Exception as e:  # skip a bad image rather than abort the whole seed
             print("  [%d/%d] SKIP %s (%s)" % (i, len(memes), m["name"], e))
             continue
