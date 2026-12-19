@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Upload · Meme Battle</title>
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <header id="nav"></header>
+  <main>
+    <h1>Upload a meme</h1>
+    <p class="sub">JPG, PNG, GIF or WebP, up to 5 MB.</p>
+
+    <form class="panel" id="form" novalidate>
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image">
+        <div id="drop-text">Drag an image here, or click to choose one</div>
+        <img class="preview" id="preview" alt="Preview" hidden>
+      </div>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+
+      <label for="caption">Caption</label>
+      <input type="text" id="caption" maxlength="140" placeholder="Give it a funny title">
+      <div class="row">
+        <span class="hint" id="count">0 / 140</span>
+        <button class="btn" id="submit" type="submit">Upload</button>
+      </div>
+      <div class="error-text" id="err" role="alert"></div>
+    </form>
+  </main>
+
+  <script src="js/config.js?v=9"></script>
+  <script src="js/api.js?v=9"></script>
+  <script src="js/mock.js?v=9"></script>
+  <script src="js/common.js?v=9"></script>
+  <script src="js/upload.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# course material (not part of the repo)
+*.pdf
+*.jpeg
+*.jpg
+# secrets / local
+.env
+*.pem
+__pycache__/
+seed/out/
+seed/*.sql
