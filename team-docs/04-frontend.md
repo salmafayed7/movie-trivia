@@ -9,7 +9,7 @@
 
 **Movie Trivia Battle** is a university cloud-computing course project (AAST, Spring 25-26). Users register, log in, and play a **game** of 10 movie trivia questions, 15 seconds each. Faster correct answers score more. A weekly leaderboard ranks each player's best game. The hard problem in our demo video is **fair scoring and cheat prevention** (the server measures the time, the browser only displays it).
 
-**Questions are NOT written by us.** They come from the free **Open Trivia Database** (https://opentdb.com), category *Entertainment: Film*, imported into the database by the Database role. The site must show this attribution in the footer of every page: *"Questions from Open Trivia DB (opentdb.com), licensed CC BY-SA 4.0"*, linked.
+**Questions:** the game uses our own questions about the movies the team picked (273 of them, 91 per difficulty), loaded into the database by the Database role. They are not from Open Trivia DB any more, so no CC BY-SA attribution is needed. Put a short footer line on every page: *"Trivia about our favourite movies, written for this project."*
 
 **Course constraints:** everything on AWS in **us-east-1**; at least 4 AWS services; no Cognito, API Gateway or WebSockets (polling/plain requests only).
 
@@ -68,7 +68,7 @@ frontend/
   js/config.js        # { USE_MOCK: true, API_BASE: '/api' }
   js/api.js           # fetch wrapper: base URL, token header, JSON errors, 401 handling
   js/mock.js          # fake backend implementing section 2 (used when USE_MOCK is true)
-  js/mock-questions.json  # 30 real questions fetched once from opentdb.com
+  js/mock-questions.json  # 60 sample questions (20 per difficulty) copied from the team's movie-picks questions
   js/*.js             # one small script per page
 ```
 
@@ -81,14 +81,13 @@ window.CONFIG = { USE_MOCK: true, API_BASE: '/api' };
 
 **`js/api.js`:** one function `api(method, path, body)` that adds the `Authorization` header from `localStorage.token`, parses JSON, throws an `Error(error message)` on non-2xx, and on **401** (except login/register) clears the token and redirects to `index.html`. All pages use this wrapper only. When `USE_MOCK` is true it calls `mock.js` instead of `fetch`.
 
-**`js/mock.js`:** implements every endpoint in section 2 in the browser with `localStorage`, including: validation errors, 409 on a repeated answer, timing (store `shown_at`, compute `seconds_left`, time out after 15 s plus grace), scoring, a leaderboard with a few fake players, and `mock-questions.json` as the question source. **Questions for the mock are not written by hand:** fetch ~30 once from
-`https://opentdb.com/api.php?amount=30&category=11&type=multiple&encode=url3986` (category 11 is Entertainment: Film; open the URL in your browser, wait 5 s between requests), decode, and save as `js/mock-questions.json`. Keep the mock behaviour as close to the real server as you can: it is how you find contract problems early.
+**`js/mock.js`:** implements every endpoint in section 2 in the browser with `localStorage`, including: validation errors, 409 on a repeated answer, timing (store `shown_at`, compute `seconds_left`, time out after 15 s plus grace), scoring, a leaderboard with a few fake players, and `mock-questions.json` as the question source. **Questions for the mock:** `js/mock-questions.json` holds sample questions taken from the real question set (`database/seed/movie_picks_questions.sql`), at least 10 per difficulty so every difficulty is playable. Keep the mock behaviour as close to the real server as you can: it is how you find contract problems early.
 
 ---
 
 ## 4. Pages in detail
 
-**All pages (except `index.html`):** if there is no token, redirect to `index.html`. Shared header with the logo, links **Play / Leaderboard / Profile**, the username and **Log out** (clears the token). Footer with the Open Trivia DB attribution.
+**All pages (except `index.html`):** if there is no token, redirect to `index.html`. Shared header with the logo, links **Play / Leaderboard / Profile**, the username and **Log out** (clears the token). Footer line (see section 1).
 
 ### `index.html` (login / register)
 - Two forms (tabs). Fields as in the contract; client-side checks before sending (username 3-30 chars `A-Za-z0-9_.-`, valid email, password >= 6). Disable the button while the request runs. Show server errors under the form.
@@ -159,7 +158,7 @@ Edge cases you must handle:
 5. Log in with a wrong password: the error message is shown. Delete the token in dev tools and click anything: you land on the login page.
 6. Phone size (Chrome dev tools, 375 px wide): everything usable.
 7. With the real backend (`USE_MOCK: false`): the same checks, plus the weekly winner banner after a few games.
-8. Footer attribution present on every page.
+8. Footer line present on every page.
 
 ---
 
@@ -183,4 +182,4 @@ Edge cases you must handle:
 - Hard-coding `http://localhost:5000` in code other than `config.js`.
 - Absolute links (`/home.html`) or absolute API hosts.
 - Showing raw error objects instead of the `error` string.
-- Forgetting the Open Trivia DB attribution.
+- Leaving the old "Open Trivia DB" attribution in the footer (the questions are ours now).

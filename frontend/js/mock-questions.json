@@ -1,332 +1,662 @@
 [
  {
   "category": "Entertainment: Film",
-  "difficulty": "easy",
-  "question": "In \"ALF\", what was ALF's real name?",
-  "correct_answer": "Gordon Shumway",
+  "difficulty": "medium",
+  "question": "Who plays Donna in Mamma Mia!?",
+  "correct_answer": "Meryl Streep",
   "incorrect_answers": [
-   "Gordon Milipp",
-   "Gordon Foster",
-   "Gordon von Gam"
+   "Julie Walters",
+   "Christine Baranski",
+   "Cher"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who won an Oscar for playing Hans Landa in Inglourious Basterds?",
+  "correct_answer": "Christoph Waltz",
+  "incorrect_answers": [
+   "Daniel Brühl",
+   "August Diehl",
+   "Michael Fassbender"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "What is the name of the axe Thor obtains in Avengers: Infinity War?",
+  "correct_answer": "Stormbreaker",
+  "incorrect_answers": [
+   "Mjolnir",
+   "Gungnir",
+   "Hofund"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "What sport does Riley play in Inside Out 2?",
+  "correct_answer": "Ice hockey",
+  "incorrect_answers": [
+   "Soccer",
+   "Basketball",
+   "Volleyball"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "hard",
-  "question": "What was the name of the actor who played Leatherface in the 1974 horror film, The Texas Chainsaw Massacre?",
-  "correct_answer": "Gunnar Hansen",
+  "question": "What is Will's job at MIT at the start of Good Will Hunting?",
+  "correct_answer": "Janitor",
   "incorrect_answers": [
-   "Edwin Neal",
-   "John Dugan",
-   "Joe Bill Hogan"
+   "Cook",
+   "Security guard",
+   "Librarian"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "easy",
-  "question": "In which film does Humphrey Bogart say the famous line, \"Here's looking at you, kid\"?",
-  "correct_answer": "Casablanca",
+  "question": "Who plays Lily Bloom in It Ends with Us?",
+  "correct_answer": "Blake Lively",
   "incorrect_answers": [
-   "The Maltese Falcon",
-   "The Treasure of the Sierra Madre",
-   "Citizen Kane"
+   "Anne Hathaway",
+   "Lily Collins",
+   "Dakota Johnson"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Which faction does Tris choose in Divergent?",
+  "correct_answer": "Dauntless",
+  "incorrect_answers": [
+   "Amity",
+   "Candor",
+   "Erudite"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who plays the concierge M. Gustave in The Grand Budapest Hotel?",
+  "correct_answer": "Ralph Fiennes",
+  "incorrect_answers": [
+   "Jude Law",
+   "Adrien Brody",
+   "Bill Murray"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "easy",
-  "question": "What historical time period was the center of the Assassin’s Creed movie (2016)?",
-  "correct_answer": "Spanish Inquisition",
+  "question": "What is Supergirl's Kryptonian name?",
+  "correct_answer": "Kara Zor-El",
   "incorrect_answers": [
-   "Victorian England",
-   "French Revolution",
-   "Colonial America"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "What is the birth name of Michael Keaton?",
-  "correct_answer": "Michael Douglas",
-  "incorrect_answers": [
-   "Michael Fox",
-   "Michael Richards",
-   "Michael Kane"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "Which 1958 movie starred Kirk Douglas and Tony Curtis as half-brothers Einar and Eric?",
-  "correct_answer": "The Vikings ",
-  "incorrect_answers": [
-   "The Long Ships",
-   "Prince Valiant",
-   "Spartacus"
+   "Lara Lor-Van",
+   "Kal-El",
+   "Lyta-Zod"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "easy",
-  "question": "Who directed \"E.T. the Extra-Terrestrial\" (1982)?",
-  "correct_answer": "Steven Spielberg",
+  "question": "What is Joker's real name in the 2019 film Joker?",
+  "correct_answer": "Arthur Fleck",
   "incorrect_answers": [
-   "Stanley Kubrick",
-   "James Cameron",
-   "Tim Burton"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "Who plays \"Bruce Wayne\" in the 2008 movie \"The Dark Knight\"?",
-  "correct_answer": "Christian Bale",
-  "incorrect_answers": [
-   "Michael Caine",
-   "Ron Dean",
-   "Heath Ledger"
+   "Jack Napier",
+   "Edward Nygma",
+   "Harvey Dent"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "easy",
-  "question": "Who starred as Bruce Wayne and Batman in Tim Burton's 1989 movie \"Batman\"?",
-  "correct_answer": "Michael Keaton",
+  "question": "What is the name of the cowboy doll in Toy Story?",
+  "correct_answer": "Woody",
   "incorrect_answers": [
-   "George Clooney",
-   "Val Kilmer",
-   "Adam West"
+   "Jessie",
+   "Rex",
+   "Hamm"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "What is the name of Hiccup's dragon in How to Train Your Dragon?",
+  "correct_answer": "Toothless",
+  "incorrect_answers": [
+   "Stormfly",
+   "Meatlug",
+   "Hookfang"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "medium",
-  "question": "Who performed the opening theme song for the James Bond 007 movie \"Goldfinger\"?",
-  "correct_answer": "Shirley Basey",
+  "question": "Who plays Chris Gardner's son in The Pursuit of Happyness?",
+  "correct_answer": "Jaden Smith",
   "incorrect_answers": [
-   "Tom Jones",
-   "John Barry",
-   "Sheena Easton"
+   "Tyler James Williams",
+   "Khleo Thomas",
+   "Caleb McLaughlin"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "What does E.T. famously want to do?",
+  "correct_answer": "Phone home",
+  "incorrect_answers": [
+   "Fly away",
+   "Go to school",
+   "Make friends"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "On which desert planet is Dune: Part Two mainly set?",
+  "correct_answer": "Arrakis",
+  "incorrect_answers": [
+   "Caladan",
+   "Giedi Prime",
+   "Salusa Secundus"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "What is the name of Princess Jasmine's tiger?",
+  "correct_answer": "Rajah",
+  "incorrect_answers": [
+   "Shere Khan",
+   "Sultan",
+   "Cyrus"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "How much power, in gigawatts, does the flux capacitor need in Back to the Future?",
+  "correct_answer": "1.21",
+  "incorrect_answers": [
+   "2.21",
+   "1.12",
+   "12.1"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "In The Devil Wears Prada, what is the name of the fashion magazine?",
+  "correct_answer": "Runway",
+  "incorrect_answers": [
+   "Vogue",
+   "Catwalk",
+   "Elle"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Who won the Best Actress Oscar for La La Land?",
+  "correct_answer": "Emma Stone",
+  "incorrect_answers": [
+   "Natalie Portman",
+   "Amy Adams",
+   "Isabelle Huppert"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "medium",
-  "question": "Which musical artist had a prominent role in the 2017 film \"Kingsman: The Golden Circle\"?",
-  "correct_answer": "Elton John",
+  "question": "What experiment number is Stitch?",
+  "correct_answer": "626",
   "incorrect_answers": [
+   "262",
+   "621",
+   "662"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Which faction is Tris born into in Divergent?",
+  "correct_answer": "Abnegation",
+  "incorrect_answers": [
+   "Dauntless",
+   "Erudite",
+   "Candor"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "What is the name of the cinema owner seeking revenge in Inglourious Basterds?",
+  "correct_answer": "Shosanna",
+  "incorrect_answers": [
+   "Bridget",
+   "Francesca",
+   "Greta"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who plays Kara in the 2026 film Supergirl?",
+  "correct_answer": "Milly Alcock",
+  "incorrect_answers": [
+   "Sasha Calle",
+   "Melissa Benoist",
+   "Jenna Ortega"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who plays Tim in About Time?",
+  "correct_answer": "Domhnall Gleeson",
+  "incorrect_answers": [
+   "Eddie Redmayne",
+   "Andrew Garfield",
+   "James McAvoy"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "In 12 Angry Men, who are the twelve men?",
+  "correct_answer": "Jurors",
+  "incorrect_answers": [
+   "Prisoners",
+   "Soldiers",
+   "Lawyers"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who directed Barbie?",
+  "correct_answer": "Greta Gerwig",
+  "incorrect_answers": [
+   "Sofia Coppola",
+   "Olivia Wilde",
+   "Emerald Fennell"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who plays Glinda in Wicked: For Good?",
+  "correct_answer": "Ariana Grande",
+  "incorrect_answers": [
+   "Dove Cameron",
+   "Sabrina Carpenter",
+   "Amanda Seyfried"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Which district is Katniss from in The Hunger Games?",
+  "correct_answer": "District 12",
+  "incorrect_answers": [
+   "District 1",
+   "District 7",
+   "District 11"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who plays Pádraic in The Banshees of Inisherin?",
+  "correct_answer": "Colin Farrell",
+  "incorrect_answers": [
+   "Brendan Gleeson",
+   "Barry Keoghan",
+   "Cillian Murphy"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Which actress returns as Miranda Priestly in The Devil Wears Prada 2?",
+  "correct_answer": "Meryl Streep",
+  "incorrect_answers": [
+   "Glenn Close",
+   "Helen Mirren",
+   "Diane Keaton"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Which actor plays Fiyero in Wicked: For Good?",
+  "correct_answer": "Jonathan Bailey",
+  "incorrect_answers": [
+   "Ethan Slater",
+   "Ansel Elgort",
+   "Nicholas Galitzine"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "What is the name of Ken's song in Barbie?",
+  "correct_answer": "I'm Just Ken",
+  "incorrect_answers": [
+   "Ken You Believe It",
+   "Plastic Heart",
+   "Beach Off"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "What color is Elphaba's skin in Wicked?",
+  "correct_answer": "Green",
+  "incorrect_answers": [
+   "Blue",
+   "Purple",
+   "Gold"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who directed the 2026 film The Odyssey?",
+  "correct_answer": "Christopher Nolan",
+  "incorrect_answers": [
+   "Ridley Scott",
+   "Denis Villeneuve",
+   "Peter Jackson"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Which snowman returns in Frozen II?",
+  "correct_answer": "Olaf",
+  "incorrect_answers": [
+   "Sven",
+   "Marshmallow",
+   "Kristoff"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "What is the name of the kingdom in Frozen?",
+  "correct_answer": "Arendelle",
+  "incorrect_answers": [
+   "Corona",
+   "DunBroch",
+   "Motunui"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Who voices Joe Gardner in Soul?",
+  "correct_answer": "Jamie Foxx",
+  "incorrect_answers": [
+   "Mahershala Ali",
+   "Donald Glover",
+   "Chris Rock"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "What is the name of Jack Sparrow's beloved ship?",
+  "correct_answer": "The Black Pearl",
+  "incorrect_answers": [
+   "The Flying Dutchman",
+   "The Interceptor",
+   "The Queen Anne's Revenge"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who directed Pulp Fiction?",
+  "correct_answer": "Quentin Tarantino",
+  "incorrect_answers": [
+   "Martin Scorsese",
+   "Guy Ritchie",
+   "The Coen brothers"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "On which planet is the Soul Stone obtained in Avengers: Endgame?",
+  "correct_answer": "Vormir",
+  "incorrect_answers": [
+   "Morag",
+   "Titan",
+   "Sakaar"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "In which city is Nemo held in a dentist's fish tank?",
+  "correct_answer": "Sydney",
+  "incorrect_answers": [
+   "Melbourne",
+   "Auckland",
+   "San Diego"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "Who plays Lucius in Gladiator II?",
+  "correct_answer": "Paul Mescal",
+  "incorrect_answers": [
+   "Austin Butler",
+   "Barry Keoghan",
+   "Jacob Elordi"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "In The Hundred-Foot Journey, a family from which country opens a restaurant in France?",
+  "correct_answer": "India",
+  "incorrect_answers": [
+   "Lebanon",
+   "Morocco",
+   "China"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "In which rainy town is Twilight set?",
+  "correct_answer": "Forks",
+  "incorrect_answers": [
+   "Salem",
+   "Sunnydale",
+   "Mystic Falls"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Who plays the Silver Surfer in The Fantastic Four: First Steps?",
+  "correct_answer": "Julia Garner",
+  "incorrect_answers": [
+   "Anya Taylor-Joy",
+   "Florence Pugh",
+   "Vanessa Kirby"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "easy",
+  "question": "What is the name of Black Panther's home country?",
+  "correct_answer": "Wakanda",
+  "incorrect_answers": [
+   "Genosha",
+   "Latveria",
+   "Sokovia"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Who plays the villain Obadiah Stane in Iron Man?",
+  "correct_answer": "Jeff Bridges",
+  "incorrect_answers": [
+   "Mickey Rourke",
+   "Sam Rockwell",
+   "Guy Pearce"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Which villain in Dead Man's Chest has a face covered in tentacles?",
+  "correct_answer": "Davy Jones",
+  "incorrect_answers": [
+   "Hector Barbossa",
+   "Blackbeard",
+   "Armando Salazar"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "medium",
+  "question": "Who plays Elphaba in Wicked?",
+  "correct_answer": "Cynthia Erivo",
+  "incorrect_answers": [
+   "Idina Menzel",
    "Lady Gaga",
-   "Rihanna",
-   "Justin Bieber"
+   "Janelle Monáe"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "easy",
-  "question": "At the end of the 2001 film \"Rat Race\", whose concert do the contestants crash?",
-  "correct_answer": "Smash Mouth",
+  "question": "What is Mr. Incredible's real name?",
+  "correct_answer": "Bob Parr",
   "incorrect_answers": [
-   "Bowling for Soup",
-   "Sum 41",
-   "Linkin Park"
+   "Hal Jordan",
+   "Buddy Pine",
+   "Lucius Best"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "easy",
-  "question": "In the movie Gremlins, after what time of day should you not feed Mogwai?",
-  "correct_answer": "Midnight",
-  "incorrect_answers": [
-   "Evening",
-   "Morning",
-   "Afternoon"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "Leonardo Di Caprio won his first Best Actor Oscar for his performance in which film?",
-  "correct_answer": "The Revenant",
-  "incorrect_answers": [
-   "The Wolf Of Wall Street",
-   "Shutter Island",
-   "Inception"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "easy",
-  "question": "Which movie released in 2016 features Superman and Batman fighting?",
-  "correct_answer": "Batman v Superman: Dawn of Justice",
-  "incorrect_answers": [
-   "Batman v Superman: Superapocalypse",
-   "Batman v Superman: Black of Knight",
-   "Batman v Superman: Knightfall"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "easy",
-  "question": "What is the orange and white bot's name in \"Star Wars: The Force Awakens\"?",
-  "correct_answer": "BB-8",
-  "incorrect_answers": [
-   "BB-3",
-   "AA-A",
-   "R2-D2"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "Who played Sgt. Gordon Elias in 'Platoon' (1986)?",
-  "correct_answer": "Willem Dafoe",
-  "incorrect_answers": [
-   "Charlie Sheen",
-   "Matt Damon",
-   "Johnny Depp"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "hard",
-  "question": "In the movie \"Scream\" who is Ghost Face?",
-  "correct_answer": "Billy Loomis and Stu Macher",
-  "incorrect_answers": [
-   "Dewey Riley",
-   "Sidney Prescott",
-   "Archie Prescott and Philip Marv"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "hard",
-  "question": "Which actors made up the trio in \"The Good, the Bad, and the Ugly\"? ",
-  "correct_answer": "Clint Eastwood, Eli Wallach, and Lee Van Cleef",
-  "incorrect_answers": [
-   "Sergio Leone, Ennio Morricone, and Tonino Delli Colli",
-   "Yul Brynner, Steve McQueen, and Charles Bronson",
-   "Aldo Giuffrè, Mario Brega, and Luigi Pistilli"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "Which actor played the main character in the 1990 film \"Edward Scissorhands\"?",
+  "question": "Who plays Captain Jack Sparrow in Pirates of the Caribbean?",
   "correct_answer": "Johnny Depp",
   "incorrect_answers": [
-   " Clint Eastwood",
-   "Leonardo DiCaprio",
-   "Ben Stiller"
+   "Orlando Bloom",
+   "Geoffrey Rush",
+   "Javier Bardem"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "medium",
-  "question": "What was Marilyn Monroe`s character's first name in the film \"Some Like It Hot\"?",
-  "correct_answer": "Sugar",
+  "question": "What object does Cobb use as his totem in Inception?",
+  "correct_answer": "A spinning top",
   "incorrect_answers": [
-   "Honey",
-   "Caramel",
-   "Candy"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "easy",
-  "question": "Which of the following was not one of \"The Magnificent Seven\"?",
-  "correct_answer": "Clint Eastwood",
-  "incorrect_answers": [
-   "Steve McQueen",
-   "Charles Bronson",
-   "Robert Vaughn"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "Which retired American football quarterback played himself in 'Ace Ventura: Pet Detective' and 'Little Nicky'?",
-  "correct_answer": "Dan Marino",
-  "incorrect_answers": [
-   "John Elway",
-   "Tom Brady",
-   "Joe Montana"
+   "A loaded die",
+   "A chess piece",
+   "A poker chip"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "hard",
-  "question": "What was Humphrey Bogart's middle name?",
-  "correct_answer": "DeForest",
+  "question": "In which country is Before Midnight set?",
+  "correct_answer": "Greece",
   "incorrect_answers": [
-   "DeWinter",
-   "Steven",
-   "Bryce"
+   "Italy",
+   "Spain",
+   "Croatia"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "hard",
-  "question": "In what year does Jurassic World open in the \"Jurassic Park\" universe?",
-  "correct_answer": "2005",
+  "question": "Which Leonie Swann novel is The Sheep Detectives based on?",
+  "correct_answer": "Three Bags Full",
   "incorrect_answers": [
-   "2007",
-   "2015",
-   "2020"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "easy",
-  "question": "Who plays protagonist Ethan Hunt in the \"Mission: Impossible\" film-series?",
-  "correct_answer": "Tom Cruise",
-  "incorrect_answers": [
-   "Johnny Depp",
-   "Sean Connery",
-   "Pierce Brosnan"
-  ]
- },
- {
-  "category": "Entertainment: Film",
-  "difficulty": "medium",
-  "question": "The killer in the 1981 film 'My Bloody Valentine' wears what sort of outfit?",
-  "correct_answer": "Mining gear",
-  "incorrect_answers": [
-   "Clown costume",
-   "Santa suit",
-   "Police uniform"
+   "The Silent Flock",
+   "Wool and Peace",
+   "Black Sheep Down"
   ]
  },
  {
   "category": "Entertainment: Film",
   "difficulty": "hard",
-  "question": "Which was the first of Alfred Hitchcock's movies to be filmed in colour?",
-  "correct_answer": "Rope",
+  "question": "What is the name of Mr. Darcy's estate in Pride and Prejudice?",
+  "correct_answer": "Pemberley",
   "incorrect_answers": [
-   "Psycho",
-   "Vertigo",
-   "Rebecca"
+   "Netherfield",
+   "Longbourn",
+   "Rosings"
   ]
  },
  {
   "category": "Entertainment: Film",
-  "difficulty": "easy",
-  "question": "Who plays the character of Po in the Kung Fu Panda movies?",
-  "correct_answer": "Jack Black",
+  "difficulty": "hard",
+  "question": "What sport do the Cullens play during thunderstorms in Twilight?",
+  "correct_answer": "Baseball",
   "incorrect_answers": [
-   "Mirana Jonnes",
-   "McConahey Ramses",
-   "Jim Petersson"
+   "Football",
+   "Lacrosse",
+   "Cricket"
   ]
  },
  {
   "category": "Entertainment: Film",
-  "difficulty": "easy",
-  "question": "What movie starring Bruce Willis contains the line \"I see dead people\"? ",
-  "correct_answer": "The Sixth Sense",
+  "difficulty": "hard",
+  "question": "What food item becomes a black-hole-like threat in Everything Everywhere All at Once?",
+  "correct_answer": "A bagel",
   "incorrect_answers": [
-   "The Fifth Element",
-   "Die Hard",
-   "Armageddon"
+   "A donut",
+   "A dumpling",
+   "A pretzel"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Who voices the Joker in The Lego Batman Movie?",
+  "correct_answer": "Zach Galifianakis",
+  "incorrect_answers": [
+   "Mark Hamill",
+   "Jack Black",
+   "Nick Offerman"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "Which young actress played Gertie in E.T.?",
+  "correct_answer": "Drew Barrymore",
+  "incorrect_answers": [
+   "Christina Ricci",
+   "Kirsten Dunst",
+   "Heather O'Rourke"
+  ]
+ },
+ {
+  "category": "Entertainment: Film",
+  "difficulty": "hard",
+  "question": "What is the name of the young chef at the centre of The Hundred-Foot Journey?",
+  "correct_answer": "Hassan",
+  "incorrect_answers": [
+   "Sanjay",
+   "Ravi",
+   "Arjun"
   ]
  }
 ]

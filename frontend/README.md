@@ -32,7 +32,7 @@ Edit `js/config.js`:
 | `leaderboard.html` + `js/leaderboard.js` | weekly winner banner + table, own row highlighted, refresh every 30 s |
 | `profile.html` + `js/profile.js` | games played, best score, accuracy, last 10 games |
 | `js/api.js` | `api(method, path, body)`: base URL, Bearer token, JSON errors, 401 handling; `API.*` helpers |
-| `js/mock.js`, `js/mock-questions.json` | fake backend + 30 real film questions from opentdb.com |
+| `js/mock.js`, `js/mock-questions.json` | fake backend + 60 sample questions (20 per difficulty) taken from the team's movie-picks questions |
 | `js/common.js` | DOM helper (`UI.el`, text only), toast, nav + dock, footer-safe helpers |
 | `css/style.css` | dark cinema theme, phone-first responsive rules |
 
@@ -43,9 +43,9 @@ Edit `js/config.js`:
 - **401 on a protected call** clears the token and goes to `index.html` (not for `/login` and `/register`, which show their message).
 - **Errors:** the `error` string from the API is shown as is.
 - **All API text** (questions, answers, usernames) is inserted with `textContent`, never `innerHTML`.
-- The Open Trivia DB attribution (CC BY-SA 4.0) is in the footer of every page.
+- The footer on every page says the questions are about our favourite movies and written for this project (the game no longer uses Open Trivia DB, so no CC BY-SA attribution is needed).
 - Token and user are stored in `localStorage` as `token` and `user`. The mock keeps its data in `tb_mock`.
-- Mock extras: hard difficulty returns `503 Not enough questions yet` (the 30 sample questions contain only 6 hard ones); five fake players fill the leaderboard.
+- Mock extras: five fake players fill the leaderboard. With fewer than 10 questions for a difficulty the mock returns `503 Not enough questions yet`, like the real backend.
 
 ## Deploy
 
