@@ -227,7 +227,7 @@
     const rank = board ? board.rank : null;
     const others = Object.values(state.games).filter((x) => x.user_id === u.id && x.status === 'finished' && x.id !== g.id);
     return {
-      game_id: g.id, score: g.score, max_score: g.total * 200,
+      game_id: g.id, difficulty: g.difficulty, score: g.score, max_score: g.total * 200,
       correct_count: g.qs.filter((x) => x.is_correct).length, total: g.total,
       week_rank: rank, // this player's position in this week's board (null if not in the top 50)
       is_personal_best: others.every((x) => g.score >= x.score),
@@ -260,7 +260,7 @@
       games_played: fin.length, best_score: fin.reduce((mx, g) => Math.max(mx, g.score), 0),
       total_correct: correct, total_answered: answered,
       recent: fin.slice(0, 10).map((g) => ({
-        game_id: g.id, score: g.score, correct_count: g.qs.filter((x) => x.is_correct).length, finished_at: g.finished_at
+        game_id: g.id, difficulty: g.difficulty, score: g.score, correct_count: g.qs.filter((x) => x.is_correct).length, finished_at: g.finished_at
       }))
     };
   });

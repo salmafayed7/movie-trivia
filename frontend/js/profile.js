@@ -12,11 +12,12 @@
       ? UI.el('div', { class: 'panel table-wrap' },
           UI.el('h2', null, 'Last 10 games'),
           UI.el('table', { class: 'tbl' },
-            UI.el('thead', null, UI.el('tr', null, UI.el('th', null, 'Date'), UI.el('th', { class: 'num' }, 'Score'),
+            UI.el('thead', null, UI.el('tr', null, UI.el('th', null, 'Date'), UI.el('th', null, 'Level'), UI.el('th', { class: 'num' }, 'Score'),
               UI.el('th', { class: 'num' }, 'Correct'), UI.el('th', null, ''))),
             UI.el('tbody', null, ...s.recent.map((g) =>
               UI.el('tr', null,
                 UI.el('td', null, UI.fmtDate(g.finished_at)),
+                UI.el('td', null, UI.levelBadge(g.difficulty)),
                 UI.el('td', { class: 'num' }, String(g.score)),
                 UI.el('td', { class: 'num' }, g.correct_count + ' / 10'),
                 UI.el('td', { class: 'num' }, UI.el('a', { href: 'result.html?game=' + encodeURIComponent(g.game_id) }, 'Review \u2192')))))))

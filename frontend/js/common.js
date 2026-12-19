@@ -97,5 +97,11 @@
     if (m) { sessionStorage.removeItem('flash'); toast(m, 'error'); }
   }
 
-  window.UI = { el, dots, stars, toast, requireAuth, renderNav, fmtDate, gameIdOrHome, flash };
+  // "Easy" / "Medium" / "Hard" / "Mixed" pill; nothing if the API did not send a level.
+  function levelBadge(level) {
+    if (!level) return null;
+    return el('span', { class: 'badge ' + level }, level);
+  }
+
+  window.UI = { el, dots, stars, levelBadge, toast, requireAuth, renderNav, fmtDate, gameIdOrHome, flash };
 })();

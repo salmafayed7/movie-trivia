@@ -23,6 +23,7 @@
 
     out.replaceChildren(
       UI.el('div', { class: 'panel' },
+        UI.el('div', { class: 'center level-line' }, UI.levelBadge(r.difficulty)),
         UI.el('h1', { class: 'center' }, 'Game over'),
         UI.el('div', { class: 'big-score' }, String(r.score), UI.el('small', null, ' / ' + r.max_score)),
         UI.el('div', { class: 'result-stars' }, UI.stars(r.score, r.max_score)),
