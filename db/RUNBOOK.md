@@ -51,7 +51,7 @@ psql -tAc "SELECT id FROM users WHERE username='memebot';"   # -> <memebot-id>
 ```
 Seed memes, **ONCE ONLY** (needs the bucket name, run where the script and the AWS credentials are):
 ```bash
-python seed_memes.py --uploader-id <memebot-id> ...   # see project/seed/README.md
+python seed_memes.py publish --dir candidates --bucket <bucket> --uploader-id <memebot-id>   # AFTER the memes were reviewed, see project/seed/README.md
 psql -v ON_ERROR_STOP=1 -f seed_memes.sql
 psql -c "SELECT count(*) FROM memes;"                 # ~30
 ```

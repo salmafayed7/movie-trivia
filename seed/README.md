@@ -1,32 +1,45 @@
-# Seeding sample memes
+# Seeding sample memes (with a human review step)
 
-`seed_memes.py` downloads real memes (r/memes, via the free meme-api.com, no key; NSFW/spoilers skipped), stores them in S3,
-and writes `seed_memes.sql` so the database has starter content for battles and the leaderboard.
-Run it once, after the S3 bucket exists and the `memes` table has been created.
+`seed_memes.py` collects real memes from r/wholesomememes, r/ProgrammerHumor, r/memes and r/AdviceAnimals through the free
+`meme-api.com` (no key). The content is user-posted, so **nothing is published until a person has reviewed it**.
 
-## Steps (AWS CloudShell, us-east-1)
-
-1. Open CloudShell and upload `seed_memes.py` (Actions menu, Upload file).
-2. Run:
-   ```
-   python3 seed_memes.py --bucket YOUR-BUCKET-NAME --count 30
-   ```
-3. Download `seed_memes.sql` from CloudShell and give it to the database person to run against RDS.
-   (CloudShell cannot reach RDS by default.) For PostgreSQL: `psql -h <rds-endpoint> -U <user> -d <db> -f seed_memes.sql`.
-4. In CloudFront add a behaviour: path `/memes/*`, origin = the S3 bucket (private, via Origin Access Control).
-   Stored URLs look like `/memes/reddit_abc123.png`, so they load through the same domain as the site.
-   (If you used `infra/setup_frontend.sh`, the default S3 behaviour already serves `/memes/*`.)
-
-## Dry run (no AWS)
+## 1. Fetch candidates (your laptop, needs internet)
 
 ```
-python seed_memes.py --local-dir ./out --count 5
+python seed_memes.py fetch --count 40 --dir candidates
 ```
 
-## Things to agree with the team
+Automatic filters (they reduce the work, they do not replace your eyes):
+- NSFW and spoiler posts, non-images, files over 5 MB
+- titles containing profanity / adult / violent words (list at the top of the script; add more with `--block word1,word2`)
+- text *inside* the image is read with Tesseract OCR (if `tesseract` is installed) and flagged the same way
+- optional `--moderate`: AWS Rekognition image moderation (needs AWS credentials, e.g. CloudShell; untested)
 
-- **Column names.** The SQL assumes `memes(caption, url, uploader_id)`. Edit the script (or the SQL) if the schema differs. Use `--table` for a different table name.
-- **Uploader.** `--uploader-id` (default 1) must be a real `users.id`, for example a "memebot" user created first.
-- **Same prefix for user uploads.** Flask should save uploads to the same bucket under `memes/` and store `/memes/<file>` in RDS, so seeded and uploaded memes behave the same.
-- **Run it once.** Running again inserts duplicates.
-- The memes are user-posted Reddit content: say on a slide that they are sample content, and glance at the captions before recording the demo.
+## 2. Review
+
+Open `candidates/review.html` in a browser (double-click it). Untick anything inappropriate, political, offensive or
+not funny; auto-flagged memes start unticked. Click **Download approved.json** and save it inside `candidates/`.
+
+## 3. Publish only the approved memes
+
+Local development (copies images to the backend's upload folder):
+```
+python seed_memes.py publish --dir candidates --local-dir ../backend/uploads --uploader-id <memebot-id>
+docker exec -i memebattle-pg psql -U postgres -d memebattle < seed_memes.sql
+```
+
+AWS (CloudShell, us-east-1): upload `seed_memes.py` and the whole `candidates/` folder, then:
+```
+python3 seed_memes.py publish --dir candidates --bucket YOUR-BUCKET --uploader-id <memebot-id>
+```
+Give the generated `seed_memes.sql` to the database person: `psql -f seed_memes.sql` against RDS (CloudShell cannot reach RDS).
+Stored URLs look like `/memes/reddit_abc123.png`. With `infra/setup_frontend.sh` the default CloudFront behaviour already serves `/memes/*`.
+
+`publish` refuses to run without `approved.json` (`--approve-all` exists but skips the review: do not use it for the demo).
+
+## Notes
+
+- **Run publish once.** Running it again inserts duplicates.
+- `--uploader-id` must be a real `users.id`: the "memebot" user (see `db/RUNBOOK.md`).
+- Run `fetch` ahead of time and keep `candidates/` (it is gitignored): the API is a free third-party service and may be down on demo day.
+- Say on a slide that the memes are sample content from Reddit.
