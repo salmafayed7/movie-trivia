@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Play · Movie Trivia Battle</title>
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <header id="nav"></header>
@@ -22,11 +22,12 @@
       <form id="start-form">
         <fieldset class="seg">
           <legend>Difficulty</legend>
-          <input type="radio" name="difficulty" id="d-mixed" value="mixed" checked><label class="seg-label" for="d-mixed">Mixed</label>
-          <input type="radio" name="difficulty" id="d-easy" value="easy"><label class="seg-label" for="d-easy">Easy</label>
-          <input type="radio" name="difficulty" id="d-medium" value="medium"><label class="seg-label" for="d-medium">Medium</label>
-          <input type="radio" name="difficulty" id="d-hard" value="hard"><label class="seg-label" for="d-hard">Hard</label>
+          <input type="radio" name="difficulty" id="d-mixed" value="mixed" checked><label class="seg-label" for="d-mixed">Mixed <small class="mult">×1.5</small></label>
+          <input type="radio" name="difficulty" id="d-easy" value="easy"><label class="seg-label" for="d-easy">Easy <small class="mult">×1</small></label>
+          <input type="radio" name="difficulty" id="d-medium" value="medium"><label class="seg-label" for="d-medium">Medium <small class="mult">×1.5</small></label>
+          <input type="radio" name="difficulty" id="d-hard" value="hard"><label class="seg-label" for="d-hard">Hard <small class="mult">×2</small></label>
         </fieldset>
+        <p class="hint center weights-hint">Weekly leaderboard points = your game score × the level’s weight.</p>
         <button class="btn big" id="start" type="submit">Start game</button>
         <div class="error-text" id="err" role="alert"></div>
       </form>
@@ -35,10 +36,10 @@
   </main>
   <footer class="foot">Trivia about our favourite movies, written for this project.</footer>
 
-  <script src="js/config.js?v=7"></script>
-  <script src="js/api.js?v=7"></script>
-  <script src="js/mock.js?v=7"></script>
-  <script src="js/common.js?v=7"></script>
-  <script src="js/home.js?v=7"></script>
+  <script src="js/config.js?v=8"></script>
+  <script src="js/api.js?v=8"></script>
+  <script src="js/mock.js?v=8"></script>
+  <script src="js/common.js?v=8"></script>
+  <script src="js/home.js?v=8"></script>
 </body>
 </html>

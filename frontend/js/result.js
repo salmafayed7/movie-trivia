@@ -8,6 +8,7 @@
   API.result(gameId).then((r) => {
     const badges = UI.el('div', { class: 'badges' });
     if (r.is_personal_best) badges.append(UI.el('span', { class: 'pb' }, '\u2B50 New personal best!'));
+    if (r.difficulty) badges.append(UI.el('span', { class: 'chip' }, 'Leaderboard: ', UI.el('b', null, UI.weighted(r.score, r.difficulty)), ' (\u00d7' + (UI.WEIGHTS[r.difficulty] || 1) + ')'));
     if (r.week_rank != null) badges.append(UI.el('span', { class: 'chip' }, 'You are #', UI.el('b', null, r.week_rank), ' this week'));
 
     const review = UI.el('ol', { class: 'review' }, ...r.answers.map((a) =>

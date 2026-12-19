@@ -103,5 +103,9 @@
     return el('span', { class: 'badge ' + level }, level);
   }
 
-  window.UI = { el, dots, stars, levelBadge, toast, requireAuth, renderNav, fmtDate, gameIdOrHome, flash };
+  // Leaderboard weights: keep in sync with LEADERBOARD_WEIGHTS in backend/game.py.
+  const WEIGHTS = { easy: 1, medium: 1.5, hard: 2, mixed: 1.5 };
+  const weighted = (score, level) => Math.round(score * (WEIGHTS[level] || 1));
+
+  window.UI = { el, dots, stars, levelBadge, WEIGHTS, weighted, toast, requireAuth, renderNav, fmtDate, gameIdOrHome, flash };
 })();

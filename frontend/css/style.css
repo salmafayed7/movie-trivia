@@ -158,6 +158,8 @@ button:focus-visible, a:focus-visible, input:focus-visible + .seg-label { outlin
 .seg-label:hover { border-color: var(--muted); color: var(--white); }
 .seg input:checked + .seg-label { border-color: var(--green); background: rgba(0, 224, 84, .1); color: var(--white); }
 .seg input:checked + .seg-label::before { content: "\2713\00a0"; color: var(--green); }
+.seg-label .mult { color: var(--muted); font-weight: 700; letter-spacing: .04em; }
+.weights-hint { margin: -8px 0 16px; }
 .best { margin-top: 18px; color: var(--muted); }
 .best b { color: var(--green); font-size: 18px; }
 

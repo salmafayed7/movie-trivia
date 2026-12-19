@@ -79,6 +79,8 @@
   }
   const ymd = (d) => d.toISOString().slice(0, 10);
 
+  const WEIGHTS = { easy: 1, medium: 1.5, hard: 2, mixed: 1.5 };
+
   function weekBoard() {
     const { start, end } = weekBounds(new Date());
     const best = {};
@@ -88,7 +90,9 @@
       if (t < start || t >= end) return;
       const b = best[g.user_id] || (best[g.user_id] = { score: -1, finished_at: g.finished_at, games_played: 0 });
       b.games_played++;
-      if (g.score > b.score) { b.score = g.score; b.finished_at = g.finished_at; }
+      const w = WEIGHTS[g.difficulty] || 1; // leaderboard points = score x level weight, like the real backend
+      const ws = Math.round(g.score * w);
+      if (ws > b.score) { b.score = ws; b.finished_at = g.finished_at; }
     });
     const rows = Object.keys(best).map((uid) => ({
       uid: Number(uid),

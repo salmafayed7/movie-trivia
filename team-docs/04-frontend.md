@@ -123,11 +123,11 @@ Edge cases you must handle:
 
 ### `leaderboard.html`
 - `GET /leaderboard?week=current` (works without login, but the page can still require it for simplicity).
-- Title with `week_start` to `week_end`. Highlight the **weekly winner** (`players[0]`) as a banner (crown/trophy). Table: rank, username, best score, games played. Highlight the row of the logged-in user. Empty list: "No games yet this week. Be the first!".
+- Title with `week_start` to `week_end`. Highlight the **weekly winner** (`players[0]`) as a banner (crown/trophy). Table: rank, username, weighted score, games played. The score is weighted by difficulty (easy x1, medium x1.5, hard x2, mixed x1.5; see `LEADERBOARD_WEIGHTS` in `backend/game.py`), so say so on the page. Highlight the row of the logged-in user. Empty list: "No games yet this week. Be the first!".
 - A refresh button (and optionally auto refresh every 30 s).
 
 ### `profile.html`
-- `GET /me/stats`: games played, best score, accuracy (`total_correct / total_answered` as a percentage, guard against division by zero), and a table of the last 10 games with date (local time), score, correct count; each links to its `result.html?game=<id>`.
+- `GET /me/stats`: games played, best score, accuracy (`total_correct / total_answered` as a percentage, guard against division by zero), and a table of the last 10 games with date (local time), level (`difficulty`, shown as a badge), score, correct count; each links to its `result.html?game=<id>`.
 
 ---
 

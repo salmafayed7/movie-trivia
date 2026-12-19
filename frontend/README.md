@@ -26,11 +26,11 @@ Edit `js/config.js`:
 | File | Purpose |
 |---|---|
 | `index.html` + `js/login.js` | login / register (tabs, show-password button) |
-| `home.html` + `js/home.js` | welcome, difficulty (Mixed/Easy/Medium/Hard), Start game, best score |
+| `home.html` + `js/home.js` | welcome, difficulty (Mixed/Easy/Medium/Hard, each with its leaderboard weight), Start game, best score |
 | `play.html` + `js/play.js` | the game: question, 4 options (click or keys 1-4), countdown, feedback |
 | `result.html` + `js/result.js` | score, correct count, personal-best badge, week rank, answer review |
-| `leaderboard.html` + `js/leaderboard.js` | weekly winner banner + table, own row highlighted, refresh every 30 s |
-| `profile.html` + `js/profile.js` | games played, best score, accuracy, last 10 games |
+| `leaderboard.html` + `js/leaderboard.js` | weekly winner banner + table of weighted scores (easy x1, medium x1.5, hard x2, mixed x1.5), own row highlighted, refresh every 30 s |
+| `profile.html` + `js/profile.js` | games played, best score, accuracy, last 10 games with a level badge |
 | `js/api.js` | `api(method, path, body)`: base URL, Bearer token, JSON errors, 401 handling; `API.*` helpers |
 | `js/mock.js`, `js/mock-questions.json` | fake backend + 60 sample questions (20 per difficulty) taken from the team's movie-picks questions |
 | `js/common.js` | DOM helper (`UI.el`, text only), toast, top nav (bottom tab bar on phones), logo dots, star rating, helpers |
@@ -50,3 +50,7 @@ Edit `js/config.js`:
 ## Deploy
 
 The deployable site is the contents of this folder (Infrastructure uploads it to S3 under `site/` and invalidates CloudFront). Before handing over: `USE_MOCK: false`, `API_BASE: '/api'`. After changing CSS/JS, bump the `?v=N` on the `<script>`/`<link>` tags (or rely on the invalidation).
+
+## Leaderboard weights
+
+The leaderboard ranks `score x weight` (easy x1, medium x1.5, hard x2, mixed x1.5). The backend decides (`LEADERBOARD_WEIGHTS` in `backend/game.py`); the frontend only repeats the numbers for display in `UI.WEIGHTS` (`js/common.js`) and in `js/mock.js`. If the backend weights change, update those two places and the text on `home.html` and `leaderboard.js`.

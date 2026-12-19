@@ -17,7 +17,7 @@
       UI.el('div', { class: 'trophy', 'aria-hidden': 'true' }, '\u2605'),
       UI.el('div', null, UI.el('div', { class: 'crown' }, 'Weekly winner'), UI.el('h2', null, w.username),
         UI.el('div', { class: 'hint' }, w.games_played + (w.games_played === 1 ? ' game' : ' games') + ' played')),
-      UI.el('div', { class: 'wscore' }, String(w.score), UI.el('small', null, 'best score')));
+      UI.el('div', { class: 'wscore' }, String(w.score), UI.el('small', null, 'weighted score')));
     const rows = d.players.map((p) =>
       UI.el('tr', { class: p.username.toLowerCase() === me ? 'me' : null },
         UI.el('td', { class: 'rk' }, '#' + p.rank),
@@ -25,12 +25,12 @@
         UI.el('td', { class: 'num' }, String(p.score)),
         UI.el('td', { class: 'num' }, String(p.games_played))));
     out.replaceChildren(banner,
-      UI.el('div', { class: 'toolbar' }, UI.el('span', { class: 'hint' }, 'Each player\u2019s best game this week. Updates every 30 s.'), refresh),
+      UI.el('div', { class: 'toolbar' }, UI.el('span', { class: 'hint' }, 'Each player\u2019s best game this week, weighted by level: Easy \u00d71, Medium \u00d71.5, Hard \u00d72, Mixed \u00d71.5. Updates every 30 s.'), refresh),
       UI.el('div', { class: 'panel table-wrap' },
         UI.el('table', { class: 'tbl' },
           UI.el('thead', null, UI.el('tr', null,
             UI.el('th', null, 'Rank'), UI.el('th', null, 'Player'),
-            UI.el('th', { class: 'num' }, 'Best score'), UI.el('th', { class: 'num' }, 'Games'))),
+            UI.el('th', { class: 'num' }, 'Weighted score'), UI.el('th', { class: 'num' }, 'Games'))),
           UI.el('tbody', null, ...rows))));
   }
 
