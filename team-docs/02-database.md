@@ -25,6 +25,11 @@ Browser -> CloudFront -+-> S3                 (static website, /)
 
 ---
 
+> **Changed:** the game now uses our own questions about the team's movie picks, not the Open Trivia DB import.
+> Load them with `database/use_movie_picks.sql` (see `database/RUNBOOK.md`). Section 4 below is no longer used. The schema is unchanged.
+
+---
+
 ## 2. RDS instance
 
 | Setting | Value |

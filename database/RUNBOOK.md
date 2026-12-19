@@ -37,18 +37,14 @@ git clone <team-repo-url> repo && cd repo                 # or: aws s3 cp s3://<
 ## 3. Schema + questions
 ```bash
 psql -v ON_ERROR_STOP=1 -f database/schema.sql
-pip3 install --user -r database/requirements.txt
-python3 database/import_questions.py                      # ~1–2 min (6 s between requests)
-# if opentdb.com is blocked from EC2:  psql -v ON_ERROR_STOP=1 -f database/seed/questions.sql
-psql -f database/checks.sql
+psql -v ON_ERROR_STOP=1 -f database/use_movie_picks.sql   # ⚠️ removes every other question (and demo_/test_ games that used them)
+psql -f database/checks.sql                               # expect 91 per difficulty
 psql -v ON_ERROR_STOP=1 -f database/acceptance_tests.sql
 ```
+Do **not** run `import_questions.py`: it would add general film questions to the game.
 
-## 4. Safety-net dump (once, after the first good import, locally or on EC2)
-```bash
-pg_dump --data-only --table=questions --column-inserts "$DATABASE_URL" > database/seed/questions.sql
-```
-Commit `seed/questions.sql` (it has no secrets).
+## 4. Backup of the questions
+None needed: `database/seed/movie_picks_questions.sql` is in git and reloads them.
 
 ## 5. Load test data + EXPLAIN (for the scaling slide)
 ```bash
@@ -64,6 +60,6 @@ psql -v ON_ERROR_STOP=1 -f database/seed/demo_players.sql
 ```
 Real demo accounts are registered through the API.
 
-## 7. After the import
+## 7. After loading
 - Terminate any extra EC2 that was only for the import (9-instance limit, budget).
 - Race-condition demo (two SSM terminals, same game/position): both run the `FOR UPDATE` + `WHERE answered_at IS NULL` transaction from `queries.md`; the second waits, then updates 0 rows.
