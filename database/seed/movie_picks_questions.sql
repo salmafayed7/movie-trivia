@@ -1,5 +1,5 @@
 -- Questions about the movies the team picked (273 questions, 91 titles).
--- Written by Claude from memory: spot-check before the demo, especially 2025-2026 films.
+-- Written from memory: spot-check before the demo, especially 2025-2026 films.
 -- Load INSTEAD of import_questions.py. Safe to re-run.
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/seed/movie_picks_questions.sql
 

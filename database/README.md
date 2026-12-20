@@ -29,4 +29,4 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/acceptance_tests.sql
 
 Never commit the RDS endpoint or password. Use `DATABASE_URL` from the environment (`backend.env` in the private S3 prefix on EC2).
 
-Questions: written for this project about the team's movie picks (by Claude, from memory: spot-check them).
+Questions: written for this project about the team's movie picks (written from memory: spot-check them).
